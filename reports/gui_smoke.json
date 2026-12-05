@@ -1,0 +1,22 @@
+{
+  "url": "https://teach-in.ru/course/Osnovi_algebri",
+  "qt_platform": "windows",
+  "results": {
+    "model1": {
+      "model": "model1/39b4a320674c4d86a09c785ac0293e9e",
+      "http": 200,
+      "outcome": "Оценено",
+      "seconds": 1.527,
+      "probability": 0.0811915323138237,
+      "decision": "Кандидат на пересмотр"
+    },
+    "model2": {
+      "model": "model2/39b4a320674c4d86a09c785ac0293e9e",
+      "http": 200,
+      "outcome": "Оценено",
+      "seconds": 1.251,
+      "probability": 0.04889343534019115,
+      "decision": "Кандидат на пересмотр"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "runtime": "Локальный Jupyter, CPU",
+  "code_cells": 11,
+  "cache_used": true,
+  "release_version": "39b4a320674c4d86a09c785ac0293e9e",
+  "run_version": "27335485fd41445e9740fd6c406e8970",
+  "dataset_revision": "1082c2c8ac044d5fe1a9a27cb942e98ba7fa3110",
+  "verified": [
+    "eda",
+    "cv",
+    "split_metrics",
+    "package_hashes",
+    "model_attribution",
+    "graphs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04",
+  "run": "a52572e0893942bfae5f9de5ee25355c",
+  "dataset_revision": "1082c2c8ac044d5fe1a9a27cb942e98ba7fa3110",
+  "seed": 42,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gpu_memory_mib": 12288,
+  "driver": "616.92",
+  "catboost": "1.2.10",
+  "model1": {"fit_device": "CPU", "fit_seconds": 15.6782752},
+  "model2": {"fit_device": "CPU preprocessing + GPU CatBoost", "fit_seconds": 17.6826934},
+  "regularized": {
+    "run": "99cb45ef953b48b184576a505a546537",
+    "model1": {"fit_device": "CPU", "fit_seconds": 13.8917175},
+    "model2": {"fit_device": "CPU preprocessing + GPU CatBoost", "fit_seconds": 15.3324793}
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "url": "https://teach-in.ru/course/Osnovi_algebri",
+    "description": "МГУ — открытый курс основ алгебры",
+    "checked": "2026-12-04T13:14:07+00:00",
+    "final": "https://teach-in.ru/course/Osnovi_algebri",
+    "http": 200,
+    "outcome": "Извлечено",
+    "sha256": "08982dc1d14044a126ff61f9730f63b96016a982fd7764e8183a27f6f7a67145",
+    "title": "Основы алгебры | Открытые видеолекции учебных курсов МГУ",
+    "error": "",
+    "seconds": 1.708
+  },
+  {
+    "url": "https://teach-in.ru/course/Matematicheskiy_analiz_Chast_1",
+    "description": "МГУ — курс математического анализа",
+    "checked": "2026-12-04T13:14:07+00:00",
+    "final": "https://teach-in.ru/course/Matematicheskiy_analiz_Chast_1",
+    "http": 200,
+    "outcome": "Извлечено",
+    "sha256": "698bf842ac505ff15402fea50504998cfdf5ab7b8b4bf6c8a11d6f6f1f1ad340",
+    "title": "Математический анализ. Часть 1 | Открытые видеолекции учебных курсов МГУ",
+    "error": "",
+    "seconds": 2.083
+  },
+  {
+    "url": "https://books.ifmo.ru/book/2414/analiz_i_razrabotka_algoritmov:_uchebno-metodicheskoe_posobie..htm",
+    "description": "ИТМО — карточка пособия по алгоритмам",
+    "checked": "2026-12-04T13:14:07+00:00",
+    "final": "https://books.ifmo.ru/book/2414/analiz_i_razrabotka_algoritmov:_uchebno-metodicheskoe_posobie..htm",
+    "http": 200,
+    "outcome": "Извлечено",
+    "sha256": "294a705ee055fd2b172a7fd0fc1bc35762535e44c4b786223d369955590ab466",
+    "title": "Анализ и разработка алгоритмов: учебно-методическое пособие. Учебные издания НИУ ИТМО",
+    "error": "",
+    "seconds": 1.114
+  },
+  {
+    "url": "https://books.ifmo.ru/book/2440/metody_optimizacii:_uchebnoe_posobie..htm",
+    "description": "ИТМО — карточка пособия по оптимизации",
+    "checked": "2026-12-04T13:14:07+00:00",
+    "final": "https://books.ifmo.ru/book/2440/metody_optimizacii:_uchebnoe_posobie..htm",
+    "http": 200,
+    "outcome": "Извлечено",
+    "sha256": "9d3173a687f15dc39d3cbb77412a085955449a406ad764ad55b5a5ceca5d626f",
+    "title": "Методы оптимизации: Учебное пособие. Учебные издания НИУ ИТМО",
+    "error": "",
+    "seconds": 1.591
+  },
+  {
+    "url": "https://www.muiv.ru/",
+    "description": "МУИВ — главная страница",
+    "checked": "2026-12-04T13:14:08+00:00",
+    "final": "https://www.muiv.ru/",
+    "http": 200,
+    "outcome": "Недостаточно текста",
+    "sha256": "",
+    "title": "",
+    "error": "",
+    "seconds": 0.738
+  },
+  {
+    "url": "https://itmo.ru/",
+    "description": "ИТМО — главная страница",
+    "checked": "2026-12-04T13:14:09+00:00",
+    "final": "https://itmo.ru/",
+    "http": 200,
+    "outcome": "Извлечено",
+    "sha256": "e8dd510343f5dd0a75b87f70b83210c83159d747885a975e33c18fcf6659615b",
+    "title": "Университет ИТМО",
+    "error": "",
+    "seconds": 1.136
+  },
+  {
+    "url": "https://www.msu.ru/",
+    "description": "МГУ — главная страница",
+    "checked": "2026-12-04T13:14:09+00:00",
+    "final": "https://msu.ru/",
+    "http": 200,
+    "outcome": "Недостаточно текста",
+    "sha256": "",
+    "title": "",
+    "error": "",
+    "seconds": 1.813
+  },
+  {
+    "url": "https://teach-in.ru/",
+    "description": "МГУ — каталог лекций",
+    "checked": "2026-12-04T13:14:09+00:00",
+    "final": "https://teach-in.ru/",
+    "http": 200,
+    "outcome": "Извлечено",
+    "sha256": "be9445b83144af5f4c3ef146b9b1b5c691b226c9e292ff1797debf162ee4b328",
+    "title": "Открытые видеолекции учебных курсов МГУ",
+    "error": "",
+    "seconds": 0.823
+  }
+]

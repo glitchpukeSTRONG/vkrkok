@@ -1,0 +1,56 @@
+# Рабочие среды, данные и локальные артефакты
+/.*/
+!/.github/
+!/.github/**
+/.venv*/
+/data/
+/local/
+/models/.stage-*/
+/models/*/figures/
+/reports/.stage-*/
+*.parquet
+*.sqlite*
+*.zip
+*.log
+*.tmp
+*.temp
+*.bak
+*.executed.ipynb
+*.named.ipynb
+*.local.ipynb
+
+# Кэши Python и Jupyter
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.ipynb_checkpoints/
+
+# Локальные инструкции, записи и документы
+/*.md
+!/README.md
+!/LICENSE.md
+AGENTS.md
+PROJECT_STATE.md
+[Pp]rompts/
+[Tt]ranscripts/
+[Cc]hats/
+*.prompt.*
+*.transcript.*
+/docs/open_questions.md
+/docs/report.md
+/docs/rubric_matrix.md
+*.doc
+*.docx
+*.xls
+*.xlsx
+
+# Локальная конфигурация и учётные данные
+*.env
+.env.*
+credentials.json
+*.token
+*.key
+*.pem
+*.p12
+*.pfx

@@ -1,0 +1,8 @@
+{
+  "runtime": "Windows / Python 3.12.16 / Qt offscreen",
+  "project_files": 63,
+  "requirements_verified": 45,
+  "main_py_started": true,
+  "database_created": true,
+  "pytest": "47 passed in 4.61s"
+}

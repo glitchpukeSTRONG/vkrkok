@@ -1,0 +1,100 @@
+import os
+import time
+from pathlib import Path
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import pytest
+from PySide6.QtWidgets import QApplication
+
+from app.fetcher import FetchError, Reply
+from app.ui import Window
+
+
+@pytest.fixture(scope="module")
+def qt():
+    return QApplication.instance() or QApplication([])
+
+
+def until(qt, predicate, seconds=15):
+    end = time.monotonic() + seconds
+    while not predicate() and time.monotonic() < end:
+        qt.processEvents()
+        time.sleep(0.01)
+    assert predicate()
+
+
+def test_audit_history_cancel(qt, tmp_path, monkeypatch):
+    w = Window(tmp_path)
+    w.show()
+    assert w.models.count() == 1 and w.train.isEnabled()
+    w.start.click()
+    assert "Введите" in w.status.text()
+    w.urls.setPlainText("https://example.org/a\nhttps://example.org/a\nошибка")
+
+    def get(_self, url, stop):
+        if url == "ошибка":
+            raise FetchError("Ошибка адреса", "Проверка", url)
+        return Reply(url, 403, {}, b"")
+
+    monkeypatch.setattr("app.fetcher.Fetcher.fetch", get)
+    w.start.click()
+    worker = w.worker
+    w.start_audit()
+    assert w.worker is worker
+    until(qt, lambda: w.worker is None)
+    assert len(w.results.rows) == 2 and w.progress.value() == 2
+    w.results.table.selectRow(0)
+    assert w.results.detail.toPlainText()
+    w.tabs.setCurrentIndex(1)
+    w.filter.setCurrentIndex(w.filter.findData("Отказ в доступе"))
+    assert len(w.previous.rows) == 1
+    w.query.setText("нет")
+    w.search()
+    assert w.previous.rows == []
+    w.tabs.setCurrentIndex(0)
+
+    def slow(_self, url, stop):
+        stop.wait(10)
+        raise FetchError("Остановлено", "Прервано", url)
+
+    monkeypatch.setattr("app.fetcher.Fetcher.fetch", slow)
+    w.start.click()
+    w.stop.click()
+    until(qt, lambda: w.worker is None)
+    assert w.history.runs()[0]["state"] == "Остановлена"
+    w.close()
+
+
+def test_training_error_and_cancel(qt, tmp_path):
+    w = Window(tmp_path)
+    w.dataset.setText("https://wrong.example/data")
+    w.train.click()
+    assert w.training is None and "идентификатор" in w.log.toPlainText()
+    # Запускаем настоящий дочерний Python без сети: отсутствующий в tmp_path ml вернёт ошибку.
+    w.dataset.setText("org/test")
+    w.train.click()
+    active = w.training
+    w.start_training()
+    assert w.training is active
+    until(qt, lambda: w.training is None)
+    assert "кодом" in w.log.toPlainText()
+    w.train.click()
+    w.cancel_training()
+    until(qt, lambda: w.training is None)
+    w.close()
+
+
+def test_real_model_selection(qt, tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    if not (root / "reports/metrics.json").exists():
+        pytest.skip("Ещё нет опубликованного обучения")
+    w = Window(tmp_path)
+    w.root = root
+    w.refresh_models()
+    for name in ("model1", "model2"):
+        w.models.setCurrentIndex(w.models.findData(name))
+        assert w.models.currentData() == name
+        assert w.models.currentText() == w.active_model.text()
+        assert "Accuracy" in w.stats.toPlainText()
+    w.close()

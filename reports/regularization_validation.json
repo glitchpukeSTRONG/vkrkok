@@ -1,0 +1,87 @@
+{
+  "train_rows": 10270,
+  "validation_rows": 1496,
+  "seed": 42,
+  "models": [
+    {
+      "name": "model1",
+      "parameters": {
+        "C": 2
+      },
+      "threshold": 0.25,
+      "train_f1": 0.8843997474538168,
+      "validation_f1": 0.7497612891085106
+    },
+    {
+      "name": "model1",
+      "parameters": {
+        "C": 1
+      },
+      "threshold": 0.25,
+      "train_f1": 0.8328398208545511,
+      "validation_f1": 0.7461675579322637
+    },
+    {
+      "name": "model1",
+      "parameters": {
+        "C": 0.5
+      },
+      "threshold": 0.19,
+      "train_f1": 0.800301873238059,
+      "validation_f1": 0.7341213696777926
+    },
+    {
+      "name": "model1",
+      "parameters": {
+        "C": 0.25
+      },
+      "threshold": 0.16,
+      "train_f1": 0.7627705913410772,
+      "validation_f1": 0.7184814502470744
+    },
+    {
+      "name": "model2",
+      "parameters": {
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 3
+      },
+      "threshold": 0.25,
+      "train_f1": 0.9426419022051287,
+      "validation_f1": 0.7731988026424443
+    },
+    {
+      "name": "model2",
+      "parameters": {
+        "depth": 5,
+        "iterations": 220,
+        "l2_leaf_reg": 8
+      },
+      "threshold": 0.3,
+      "train_f1": 0.8891155943869586,
+      "validation_f1": 0.7592961555578378
+    },
+    {
+      "name": "model2",
+      "parameters": {
+        "depth": 4,
+        "iterations": 160,
+        "l2_leaf_reg": 10
+      },
+      "threshold": 0.3,
+      "train_f1": 0.8182885044771944,
+      "validation_f1": 0.7679962780151552
+    },
+    {
+      "name": "model2",
+      "parameters": {
+        "depth": 3,
+        "iterations": 220,
+        "l2_leaf_reg": 10
+      },
+      "threshold": 0.27,
+      "train_f1": 0.8000537685929815,
+      "validation_f1": 0.7700121805560483
+    }
+  ]
+}
