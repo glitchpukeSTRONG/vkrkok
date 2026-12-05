@@ -1,0 +1,76 @@
+{
+  "notebook_commit": "8a6e164e169abc4e1305ac27e6dbfdcf466e7bf2",
+  "runtime": "Google Colab",
+  "selected_accelerator": "T4",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "run_version": "616d7b8d70c64f578e84e9e361e26d24",
+  "dataset_revision": "1082c2c8ac044d5fe1a9a27cb942e98ba7fa3110",
+  "seed": 42,
+  "retained": {
+    "train": 10270,
+    "validation": 1496,
+    "test": 1495
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "CatBoost": "1.2.10",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "models": {
+    "model1": {
+      "fit_seconds": 22.292653571000073,
+      "backend": "CPU",
+      "test_accuracy": 0.9364548494983278,
+      "test_macro_f1": 0.7619526503247434,
+      "threshold_from_validation": 0.22,
+      "cv_macro_f1": 0.5487474166896162,
+      "test_confusion": [
+        [
+          1340,
+          48
+        ],
+        [
+          47,
+          60
+        ]
+      ]
+    },
+    "model2": {
+      "fit_seconds": 23.940761742000177,
+      "backend": "CPU preparation, GPU CatBoost",
+      "test_accuracy": 0.9451505016722408,
+      "test_macro_f1": 0.7550825515047869,
+      "threshold_from_validation": 0.36,
+      "cv_macro_f1": 0.6550870841751687,
+      "test_confusion": [
+        [
+          1365,
+          23
+        ],
+        [
+          59,
+          48
+        ]
+      ]
+    }
+  },
+  "archive_sha256": "81117151f71b674e8e666aafe78ddaa4a0b21984f1af892f07a660b44436d96e",
+  "prepared_hashes_match_cpu_run": true,
+  "max_eda_correlation_absolute_difference": 3.3306690738754696e-16,
+  "execution_date": "2026-12-05",
+  "protocol": "regularized",
+  "fit_timing_scope": "Final fit on train, including feature preparation and excluding cross-validation.",
+  "cpu_reference": "39b4a320674c4d86a09c785ac0293e9e",
+  "export_checks": [
+    "ZIP integrity",
+    "dataset revision and split hashes",
+    "model component SHA-256",
+    "author and thesis metadata",
+    "matching confusion and feature plots",
+    "both native models loaded and applied on Windows"
+  ]
+}
