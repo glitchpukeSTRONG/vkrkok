@@ -1,4 +1,5 @@
 from threading import Event
+from time import monotonic
 
 import pytest
 from openpyxl import load_workbook
@@ -73,27 +74,32 @@ def test_pinned_connection(monkeypatch):
         resolved.append(args[0])
         return [(2, 1, 6, "", ("93.184.216.34", 443))]
 
-    class Pool:
-        def __init__(self, ip, **options):
-            calls.append((ip, options))
+    class Stream(fetcher.httpcore.AsyncNetworkStream):
+        async def start_tls(self, ssl_context, server_hostname=None, timeout=None):
+            calls.append(server_hostname)
+            assert ssl_context.check_hostname
+            return self
 
-        def urlopen(self, method, path, **options):
-            calls.append(options)
-            raise fetcher.urllib3.exceptions.ReadTimeoutError(None, path, "timeout")
+        async def write(self, buffer, timeout=None):
+            calls.append(buffer)
 
-        def close(self):
+        async def read(self, max_bytes, timeout=None):
+            raise fetcher.httpcore.ReadTimeout()
+
+        async def aclose(self):
             pass
 
+    async def connect(self, host, port, **kwargs):
+        calls.append((host, port))
+        return Stream()
+
     monkeypatch.setattr(fetcher.socket, "getaddrinfo", resolver)
-    monkeypatch.setattr(fetcher.urllib3, "HTTPSConnectionPool", Pool)
+    monkeypatch.setattr(fetcher.httpcore.AnyIOBackend, "connect_tcp", connect)
     with pytest.raises(FetchError, match="время"):
-        fetcher.get_once(PAGE, 100, fetcher.time.monotonic() + 2, Event())
+        fetcher.get_once(PAGE, 100, monotonic() + 2, Event())
     assert resolved == ["example.org"]
-    assert calls[0][0] == "93.184.216.34"
-    assert (
-        calls[0][1]["server_hostname"] == calls[1]["headers"]["Host"] == "example.org"
-    )
-    assert not calls[1]["redirect"] and not calls[1]["retries"]
+    assert calls[:2] == [("93.184.216.34", 443), "example.org"]
+    assert b"GET /a HTTP/1.1\r\nHost: example.org\r\n" in b"".join(calls[2:])
 
 
 def test_private_redirect(monkeypatch):
@@ -131,7 +137,7 @@ def test_mixed_dns(monkeypatch):
         ],
     )
     with pytest.raises(FetchError, match="непубличный"):
-        resolve(PAGE, 1)
+        resolve(PAGE, monotonic() + 1, Event())
 
 
 @pytest.mark.parametrize(

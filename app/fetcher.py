@@ -1,22 +1,24 @@
 """Ограниченный GET публичных страниц. Проверенный IP используется для соединения."""
 
+import asyncio
 import ipaddress
 import re
 import socket
 import threading
 import time
+from contextlib import suppress
 from dataclasses import dataclass
 from queue import Empty, Queue
 from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
-import certifi
-import urllib3
+import httpcore
 from protego import Protego
 
 AGENT = "EduAudit/1.0"
 MAX_BODY = 2 * 1024 * 1024
 REDIRECTS = {301, 302, 303, 307, 308}
 DNS_SLOTS = threading.BoundedSemaphore(4)
+CANCEL_INTERVAL = 0.05
 
 
 class FetchError(Exception):
@@ -76,15 +78,18 @@ def public_ip(addr):
     return addr != "168.63.129.16"
 
 
-def resolve(url, remaining):
+def resolve(url, deadline, stop):
     parts = urlsplit(url)
     host = parts.hostname
     if host in {"localhost", "metadata.google.internal"} or host.endswith(
         (".localhost", ".local", ".internal")
     ):
         raise FetchError("Адрес заблокирован", "Служебное имя", url)
-    if not DNS_SLOTS.acquire(timeout=min(remaining, 3)):
-        raise FetchError("Таймаут", "Ожидание DNS", url)
+    slot_deadline = min(deadline, time.monotonic() + 3)
+    while True:
+        left = budget(slot_deadline, stop, url, timeout_message="Ожидание DNS")
+        if DNS_SLOTS.acquire(timeout=min(left, CANCEL_INTERVAL)):
+            break
     result = Queue(maxsize=1)
 
     def lookup():
@@ -101,11 +106,21 @@ def resolve(url, remaining):
         finally:
             DNS_SLOTS.release()
 
-    threading.Thread(target=lookup, daemon=True).start()
     try:
-        addrs = result.get(timeout=min(remaining, 4))
-    except Empty as exc:
-        raise FetchError("Таймаут", "Нет ответа DNS", url) from exc
+        budget(deadline, stop, url)
+        threading.Thread(target=lookup, daemon=True).start()
+    except (FetchError, RuntimeError):
+        DNS_SLOTS.release()
+        raise
+    dns_deadline = min(deadline, time.monotonic() + 4)
+    while True:
+        left = budget(dns_deadline, stop, url, timeout_message="Нет ответа DNS")
+        try:
+            addrs = result.get(timeout=min(left, CANCEL_INTERVAL))
+            break
+        except Empty:
+            continue
+    budget(dns_deadline, stop, url, timeout_message="Нет ответа DNS")
     if isinstance(addrs, Exception) or not addrs:
         raise FetchError("Недоступно", "Не удалось разрешить имя", url)
     ips = [a[4][0] for a in addrs]
@@ -114,12 +129,12 @@ def resolve(url, remaining):
     return ips[0]
 
 
-def budget(deadline, stop, url):
+def budget(deadline, stop, url, status=None, *, timeout_message="Истекло время проверки"):
     if stop.is_set():
-        raise FetchError("Остановлено", "Проверка остановлена", url)
+        raise FetchError("Остановлено", "Проверка остановлена", url, status)
     left = deadline - time.monotonic()
     if left <= 0:
-        raise FetchError("Таймаут", "Истекло время проверки", url)
+        raise FetchError("Таймаут", timeout_message, url, status)
     return left
 
 
@@ -131,78 +146,100 @@ class Reply:
     body: bytes
 
 
-def get_once(url, limit, deadline, stop):
-    parts = urlsplit(url)
-    ip = resolve(url, budget(deadline, stop, url))
-    # Числовой узел предотвращает повторный поиск имени при подключении.
-    # Host, SNI и проверка сертификата относятся к исходному имени.
-    if parts.scheme == "https":
-        pool = urllib3.HTTPSConnectionPool(
-            ip,
-            port=443,
-            server_hostname=parts.hostname,
-            assert_hostname=parts.hostname,
-            cert_reqs="CERT_REQUIRED",
-            ca_certs=certifi.where(),
+class PinnedBackend(httpcore.AnyIOBackend):
+    """Оставляет исходное имя в HTTP и TLS, соединяясь с проверенным IP."""
+
+    def __init__(self, host, port, address):
+        self.host = host
+        self.port = port
+        self.address = address
+        self.stream = None
+
+    async def connect_tcp(self, host, port, **kwargs):
+        if (host, port) != (self.host, self.port):
+            raise httpcore.ConnectError("Адрес соединения отличается от проверенного")
+        self.stream = await super().connect_tcp(self.address, port, **kwargs)
+        return self.stream
+
+    async def aclose(self):
+        # При отмене внутри рукопожатия TLS пул ещё не владеет TCP-потоком.
+        if self.stream is not None:
+            await self.stream.aclose()
+
+
+async def cancel_on_stop(stop, operation):
+    while not stop.is_set():
+        await asyncio.sleep(CANCEL_INTERVAL)
+    operation.cancel()
+
+
+async def read_reply(response, url, limit):
+    status = response.status
+    headers = {}
+    for key, value in response.headers:
+        name = key.decode("ascii").lower()
+        text = value.decode("latin-1")
+        headers[name] = f"{headers[name]}, {text}" if name in headers else text
+    if not 200 <= status < 300:
+        return Reply(url, status, headers, b"")
+    if headers.get("content-encoding", "identity").lower() != "identity":
+        raise FetchError(
+            "Неподдерживаемый формат", "Сервер прислал сжатый ответ", url, status
         )
-    else:
-        pool = urllib3.HTTPConnectionPool(ip, port=80)
-    left = budget(deadline, stop, url)
+    length = headers.get("content-length", "")
+    if length.isdecimal() and int(length) > limit:
+        raise FetchError("Слишком большой ответ", "Превышен лимит загрузки", url, status)
+    body = bytearray()
+    async for block in response.aiter_stream():
+        if len(body) + len(block) > limit:
+            raise FetchError("Слишком большой ответ", "Превышен лимит загрузки", url, status)
+        body.extend(block)
+    return Reply(url, status, headers, bytes(body))
+
+
+async def get_connected(url, limit, deadline, stop, backend):
     status = None
+    left = budget(deadline, stop, url)
+    cancellation = asyncio.create_task(cancel_on_stop(stop, asyncio.current_task()))
     try:
-        with pool.urlopen(
-            "GET",
-            urlunsplit(("", "", parts.path, parts.query, "")),
-            headers={
-                "Host": parts.netloc,
-                "User-Agent": AGENT,
-                "Accept-Encoding": "identity",
-            },
-            timeout=urllib3.Timeout(connect=min(left, 4), read=min(left, 5)),
-            redirect=False,
-            retries=False,
-            preload_content=False,
-            decode_content=False,
-        ) as response:
-            status = response.status
-            headers = {k.lower(): v for k, v in response.headers.items()}
-            body = bytearray()
-            if 200 <= status < 300:
-                if headers.get("content-encoding", "identity").lower() != "identity":
-                    raise FetchError(
-                        "Неподдерживаемый формат",
-                        "Сервер прислал сжатый ответ",
-                        url,
-                        status,
-                    )
-                if (
-                    headers.get("content-length", "").isdecimal()
-                    and int(headers["content-length"]) > limit
-                ):
-                    raise FetchError(
-                        "Слишком большой ответ", "Превышен лимит загрузки", url, status
-                    )
-                while len(body) <= limit:
-                    budget(deadline, stop, url)
-                    block = response.read1(
-                        min(65536, limit + 1 - len(body)), decode_content=False
-                    )
-                    if not block:
-                        break
-                    body.extend(block)
-                if len(body) > limit:
-                    raise FetchError(
-                        "Слишком большой ответ", "Превышен лимит загрузки", url, status
-                    )
-            return Reply(url, status, headers, bytes(body))
-    except urllib3.exceptions.TimeoutError as exc:
+        async with asyncio.timeout(left), httpcore.AsyncConnectionPool(
+            network_backend=backend, max_keepalive_connections=0, retries=0
+        ) as pool:
+            async with pool.stream(
+                "GET",
+                url,
+                headers={"User-Agent": AGENT, "Accept-Encoding": "identity"},
+                extensions={"timeout": {"connect": min(left, 4), "read": min(left, 5)}},
+            ) as response:
+                status = response.status
+                budget(deadline, stop, url, status)
+                reply = await read_reply(response, url, limit)
+                budget(deadline, stop, url, status)
+                return reply
+    except asyncio.CancelledError:
+        budget(deadline, stop, url, status)
+        raise
+    except (httpcore.TimeoutException, TimeoutError) as exc:
+        budget(deadline, stop, url, status)
         raise FetchError(
             "Таймаут", "Нет ответа в отведённое время", url, status
         ) from exc
-    except (urllib3.exceptions.HTTPError, OSError, ValueError) as exc:
+    except (httpcore.NetworkError, httpcore.ProtocolError, OSError, ValueError) as exc:
+        budget(deadline, stop, url, status)
         raise FetchError("Недоступно", str(exc), url, status) from exc
     finally:
-        pool.close()
+        cancellation.cancel()
+        with suppress(asyncio.CancelledError):
+            await cancellation
+        with suppress(httpcore.NetworkError, OSError):
+            await backend.aclose()
+
+
+def get_once(url, limit, deadline, stop):
+    parts = urlsplit(url)
+    ip = resolve(url, deadline, stop)
+    backend = PinnedBackend(parts.hostname, 443 if parts.scheme == "https" else 80, ip)
+    return asyncio.run(get_connected(url, limit, deadline, stop, backend))
 
 
 def redirected(reply):
