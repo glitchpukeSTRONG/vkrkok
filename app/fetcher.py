@@ -248,7 +248,12 @@ def redirected(reply):
         raise FetchError(
             "Ошибка перехода", "Отсутствует Location", reply.url, reply.status
         )
-    return canonical(urljoin(reply.url, path))
+    try:
+        return canonical(urljoin(reply.url, path))
+    except (ValueError, FetchError) as exc:
+        raise FetchError(
+            "Ошибка перехода", "Location содержит недопустимый адрес", reply.url, reply.status
+        ) from exc
 
 
 class Fetcher:

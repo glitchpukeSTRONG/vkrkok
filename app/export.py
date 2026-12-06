@@ -8,6 +8,7 @@ from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.cell import WriteOnlyCell
 
+from app.audit import request_url
 from app.fetcher import FetchError, canonical
 
 HEADERS = {
@@ -20,10 +21,17 @@ HEADERS = {
     "title": "Заголовок",
     "fragment": "Фрагмент",
     "probability": "Оценка модели P(класс 1)",
-    "decision": "Решение",
+    "decision": "Образовательная ценность",
     "model": "Модель и версия",
     "error": "Ошибка",
     "seconds": "Время, с",
+    "discipline": "Дисциплина",
+    "label": "Подпись из РПД",
+    "access": "Доступ к содержимому",
+    "purpose": "Соответствие назначению",
+    "purpose_reason": "Основание оценки назначения",
+    "value_reason": "Причина отсутствия оценки",
+    "review": "Очередь проверки ссылки",
 }
 
 
@@ -47,7 +55,7 @@ def export(path, rows):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
         temp = Path(handle.name)
     try:
-        values = ([safe(row[k]) for k in HEADERS] for row in rows)
+        values = ([safe(row.get(k)) for k in HEADERS] for row in rows)
         if path.suffix.lower() == ".xlsx":
             book = Workbook(write_only=True)
             sheet = book.create_sheet("Аудит")
@@ -56,7 +64,7 @@ def export(path, rows):
                 # Ссылки хранятся как отношения XLSX без формул.
                 for i in (1, 2):
                     try:
-                        target = canonical(row[i] or "")
+                        target = canonical(request_url(row[i] or ""))
                     except FetchError:
                         continue
                     if row[4] is None:  # Пропустить адреса без ответа страницы.

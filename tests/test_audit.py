@@ -1,3 +1,4 @@
+import sqlite3
 from threading import Event
 from time import monotonic
 
@@ -218,6 +219,107 @@ def test_csv_multiline_url_stays_one_invalid_record(tmp_path):
         (2, invalid),
         (3, "https://example.org/valid"),
     ]
+
+
+def test_context_import_preserves_rows_and_reuses_response(tmp_path):
+    source = tmp_path / "references.csv"
+    source.write_text(
+        "ID;Дисциплина;Подпись из РПД;URL в РПД\n"
+        "1;Математика;Сайт проекта;www.example.org\n"
+        "2;Математика;Сайт проекта;www.example.org\n"
+        "3;Статистика;Архивный банк данных проекта;https://www.example.org/\n",
+        encoding="utf-8-sig",
+    )
+    url = "https://www.example.org/"
+    body = "<title>Проект</title><p>Публичная главная страница проекта.</p>".encode()
+    f, calls = fetch({url: (200, {"content-type": "text/html; charset=utf-8"}, body)})
+    items = inputs(read_input(source, context=True), context=True)
+    rows = list(audit_batch(items, f, None, Event()))
+    assert len(rows) == 3 and calls.count(url) == 1
+    assert rows[0].original == "www.example.org" and rows[0].discipline == "Математика"
+    assert [r.review for r in rows] == ["Без отметки", "Без отметки", "Проверить назначение"]
+    assert rows[2].purpose == "Недостаточно данных"
+
+
+@pytest.mark.parametrize(
+    "path,body,outcome",
+    [
+        ("/book", "<title>Captcha</title><p>Loading</p>", "Проверка браузера"),
+        ("/page_error.asp", "<p>Ошибка в параметрах страницы. Уточните адрес.</p>", "Служебная страница"),
+        ("/login", "<title>Вход в систему</title>", "Требуется вход"),
+        ("/empty", "<title>Учебник по математике</title><script src='app.js'></script>", "Возможна динамическая страница"),
+    ],
+)
+def test_successful_http_with_unavailable_content(path, body, outcome):
+    url = "https://example.org" + path
+    f, _ = fetch({url: (200, {"content-type": "text/html; charset=utf-8"}, body.encode())})
+    row = audit_one(1, url, f, None, Event(), "Учебник по математике")
+    assert row.http == 200 and row.outcome == outcome
+    assert row.review == "Проверить доступ" and row.purpose == row.decision == "Недостаточно данных"
+    assert row.probability is None
+
+
+def test_context_redirect_and_language_are_independent():
+    body = b"<title>Virtual machine utility</title><article>Download instructions for running a virtual machine on a personal computer are available under the downloads heading.</article>"
+    public = "https://example.net/"
+    f, _ = fetch({
+        PAGE: (302, {"location": public}, b""),
+        public: (200, {"content-type": "text/html"}, body),
+    })
+    moved = audit_one(1, PAGE, f, None, Event(), "Математический архив")
+    assert moved.final == public and moved.purpose == "Вероятное несоответствие"
+    row = audit_one(2, public, f, None, Event(), "Скачайте инструмент Virtual machine")
+    assert row.access == "Доступен" and row.purpose == "Соответствует подписи"
+    assert row.decision == "Недостаточно данных" and "кириллицы" in row.value_reason
+    assert row.review == "Без отметки"
+
+
+def test_opinion_about_education_does_not_change_purpose():
+    text = "Архив геологических данных содержит каталог измерений и сведения о методике отбора проб. " * 3
+    body = f"<title>Архив геологических данных</title><article>{text}</article>".encode()
+    f, _ = fetch({PAGE: (200, {"content-type": "text/html; charset=utf-8"}, body)})
+
+    class Model:
+        name, version = "model2", "fixture"
+
+        def predict(self, text):
+            return 0.02, "Кандидат на пересмотр"
+
+    row = audit_one(1, PAGE, f, Model(), Event(), "Архив геологических данных")
+    assert row.review == "Без отметки" and row.purpose == "Соответствует подписи"
+    assert row.probability == 0.02 and row.decision == "Ниже порога модели"
+
+
+def test_invalid_redirect_reports_transition_and_stops():
+    f, calls = fetch({PAGE: (302, {"location": "ftp://example.net/private"}, b"")})
+    row = audit_one(1, PAGE, f, None, Event(), "Учебный ресурс")
+    assert row.outcome == "Ошибка перехода" and row.http == 302 and row.final == PAGE
+    assert row.review == "Проверить доступ" and not any("example.net" in url for url in calls)
+
+
+def test_history_upgrade_keeps_old_rows_and_searches_new_context(tmp_path):
+    path = tmp_path / "history.sqlite"
+    db = sqlite3.connect(path)
+    with db:
+        db.executescript("""
+            CREATE TABLE results (
+                run_id INTEGER, line INTEGER NOT NULL, original TEXT, checked TEXT,
+                final TEXT, http INTEGER, outcome TEXT, title TEXT, fragment TEXT,
+                probability REAL, decision TEXT, model TEXT, error TEXT, seconds REAL,
+                PRIMARY KEY (run_id,line));
+            INSERT INTO results(run_id,line,original,title,decision) VALUES
+                (1,1,'https://example.org/a','История','Кандидат на пересмотр');
+            PRAGMA user_version=1;
+        """)
+    db.close()
+    history = History(path)
+    previous = history.search("история")[0]
+    assert previous["decision"] == "Кандидат на пересмотр" and previous["purpose"] == ""
+    run = history.begin(1, None)
+    history.save(run, Result(2, PAGE, "2026-01-03T08:00:00+00:00", label="Учебник", discipline="Алгебра"))
+    assert History(path).search("алгебра")[0]["label"] == "Учебник"
+    with history.connection() as connection:
+        assert connection.execute("PRAGMA user_version").fetchone()[0] == 2
 
 
 def test_history_export_import(tmp_path):

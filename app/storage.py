@@ -6,6 +6,9 @@ from pathlib import Path
 from app.audit import Result, now
 
 COLUMNS = tuple(f.name for f in fields(Result))
+ASSESSMENT_COLUMNS = (
+    "discipline", "label", "access", "purpose", "purpose_reason", "value_reason", "review",
+)
 
 
 class History:
@@ -14,7 +17,7 @@ class History:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connection() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version > 1:
+            if version > 2:
                 raise ValueError("История создана более новой версией приложения")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS models (
@@ -29,8 +32,12 @@ class History:
                     decision TEXT, model TEXT, error TEXT, seconds REAL,
                     PRIMARY KEY (run_id,line));
                 CREATE INDEX IF NOT EXISTS results_outcome ON results(outcome);
-                PRAGMA user_version=1;
             """)
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("PRAGMA user_version").fetchone()[0] < 2:
+                for name in ASSESSMENT_COLUMNS:
+                    db.execute(f"ALTER TABLE results ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
+                db.execute("PRAGMA user_version=2")
 
     @contextmanager
     def connection(self):
@@ -70,14 +77,13 @@ class History:
     def search(self, query="", outcome="", run_id=None):
         with self.connection() as db:
             sql = """SELECT results.* FROM results WHERE
-                     (instr(fold(original),fold(?)) OR instr(fold(title),fold(?)))
+                     (instr(fold(original),fold(?)) OR instr(fold(title),fold(?))
+                      OR instr(fold(label),fold(?)) OR instr(fold(discipline),fold(?)))
                      AND (?='' OR outcome=?) AND (? IS NULL OR run_id=?)
                      ORDER BY run_id DESC,line"""
             return [
                 dict(row)
-                for row in db.execute(
-                    sql, (query, query, outcome, outcome, run_id, run_id)
-                )
+                for row in db.execute(sql, (query, query, query, query, outcome, outcome, run_id, run_id))
             ]
 
     def runs(self):

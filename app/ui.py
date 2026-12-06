@@ -94,7 +94,7 @@ def button(text, action, primary=False):
 
 
 class Results(QWidget):
-    columns = ("original", "http", "outcome", "probability", "decision")
+    columns = ("original", "http", "access", "purpose", "probability", "decision", "review")
 
     def __init__(self):
         super().__init__()
@@ -103,7 +103,7 @@ class Results(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         self.table = QTableWidget(0, len(self.columns))
         self.table.setHorizontalHeaderLabels(
-            ["Исходный URL", "HTTP", "Статус", "Оценка модели", "Решение"]
+            ["Исходный URL", "HTTP", "Доступ", "Назначение", "Оценка", "Образовательная ценность", "Очередь"]
         )
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -112,7 +112,7 @@ class Results(QWidget):
         header = self.table.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        for col, width in enumerate((58, 252, 132, 298), start=1):
+        for col, width in enumerate((58, 150, 178, 80, 204, 160), start=1):
             self.table.setColumnWidth(col, width)
         self.detail = QPlainTextEdit(readOnly=True)
         self.detail.setPlaceholderText(
@@ -141,6 +141,8 @@ class Results(QWidget):
         self.table.insertRow(n)
         for col, key in enumerate(self.columns):
             value = row[key]
+            if key == "access" and not value:
+                value = row["outcome"]
             if key == "probability" and value is not None:
                 value = f"{value:.1%}"
             label = "—" if value is None or value == "" else str(value)
@@ -154,11 +156,18 @@ class Results(QWidget):
         if 0 <= i < len(self.rows):
             row = self.rows[i]
             labels = (
+                "discipline",
+                "label",
                 "title",
+                "access",
                 "outcome",
                 "http",
+                "purpose",
+                "purpose_reason",
+                "review",
                 "decision",
                 "probability",
+                "value_reason",
                 "error",
                 "fragment",
                 "original",
@@ -235,7 +244,7 @@ class Window(QMainWindow):
         page.addWidget(heading)
         self.urls = QPlainTextEdit()
         self.urls.setMaximumHeight(105)
-        self.urls.setPlaceholderText("Вставьте по одному публичному URL на строку")
+        self.urls.setPlaceholderText("Вставьте по одному публичному URL на строку или импортируйте CSV с подписями")
         page.addWidget(self.urls)
         bar = QHBoxLayout()
         self.start = button("Начать аудит", self.start_audit, True)
@@ -263,14 +272,14 @@ class Window(QMainWindow):
         )
         if path:
             try:
-                self.urls.appendPlainText(read_input(path))
+                self.urls.appendPlainText(read_input(path, context=True))
             except (OSError, UnicodeError, ValueError, csv.Error) as exc:
                 self.status.setText(f"Ошибка импорта — {exc}")
 
     def start_audit(self):
         if self.worker is not None:
             return
-        items = inputs(self.urls.toPlainText())
+        items = inputs(self.urls.toPlainText(), context=True)
         if not items:
             self.status.setText("Введите хотя бы один URL или импортируйте файл")
             return
@@ -279,7 +288,7 @@ class Window(QMainWindow):
         self.progress.setValue(0)
         self.start.setEnabled(False)
         self.stop.setEnabled(True)
-        self.status.setText(f"Проверяются страницы · уникальных строк {len(items)}")
+        self.status.setText(f"Проверяются страницы · строк {len(items)}")
         self.worker = AuditWorker(
             self.history, items, self.package, self.models.currentData()
         )
@@ -311,7 +320,7 @@ class Window(QMainWindow):
         self.runs = QComboBox()
         self.runs.currentIndexChanged.connect(self.search)
         self.query = QLineEdit()
-        self.query.setPlaceholderText("URL или заголовок")
+        self.query.setPlaceholderText("URL, заголовок, подпись или дисциплина")
         self.query.returnPressed.connect(self.search)
         self.filter = QComboBox()
         self.filter.currentIndexChanged.connect(self.search)

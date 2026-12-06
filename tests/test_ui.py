@@ -98,3 +98,26 @@ def test_real_model_selection(qt, tmp_path):
         assert w.models.currentText() == w.active_model.text()
         assert "Accuracy" in w.stats.toPlainText()
     w.close()
+
+
+def test_context_csv_survives_import_history_and_detail(qt, tmp_path, monkeypatch):
+    path = tmp_path / "input.csv"
+    path.write_text("Дисциплина;Подпись из РПД;URL в РПД\nИнформатика;Сайт проекта;www.example.org\n", encoding="utf-8-sig")
+    monkeypatch.setattr("app.ui.QFileDialog.getOpenFileName", lambda *_: (str(path), ""))
+    monkeypatch.setattr(
+        "app.fetcher.Fetcher.fetch",
+        lambda _, url, stop: Reply(url, 200, {"content-type": "text/html"},
+                                   "<title>Проект</title><article>О проекте</article>".encode()),
+    )
+    w = Window(tmp_path)
+    w.import_urls()
+    w.start_audit()
+    until(qt, lambda: w.worker is None)
+    assert w.results.rows[0]["purpose"] == "Соответствует подписи"
+    assert w.results.rows[0]["review"] == "Без отметки"
+    w.tabs.setCurrentIndex(1)
+    w.previous.table.selectRow(0)
+    detail = w.previous.detail.toPlainText()
+    assert "Информатика" in detail and "Сайт проекта" in detail
+    assert "Образовательная ценность · Недостаточно данных" in detail
+    w.close()

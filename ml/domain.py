@@ -9,10 +9,11 @@ from pathlib import Path
 from threading import Event
 from time import perf_counter
 
-from app.audit import extract, now
+from app.audit import extract_evidence, now
 from app.features import features, sufficient
 from app.fetcher import Fetcher, FetchError
 from app.models import ModelAdapter, current_dir
+from app.purpose import obstruction
 from ml.source import json_file
 
 
@@ -42,16 +43,19 @@ def collect(source, dest):
             if r.status != 200:
                 entry["outcome"] = "HTTP " + str(r.status)
             else:
-                title, text, dynamic = extract(r)
-                entry["title"] = title
-                if sufficient(features(text)):
-                    sha = hashlib.sha256(text.encode()).hexdigest()
-                    (dest / f"{sha}.txt").write_bytes(text.encode())
+                page = extract_evidence(r)
+                entry["title"] = page.title
+                outcome, reason = obstruction(page, r.url)
+                if outcome:
+                    entry.update(outcome=outcome, error=reason)
+                elif sufficient(features(page.text)):
+                    sha = hashlib.sha256(page.text.encode()).hexdigest()
+                    (dest / f"{sha}.txt").write_bytes(page.text.encode())
                     entry.update(outcome="Извлечено", sha256=sha)
                 else:
                     entry["outcome"] = (
                         "Возможна динамическая страница"
-                        if dynamic
+                        if page.dynamic
                         else "Недостаточно текста"
                     )
         except FetchError as exc:
