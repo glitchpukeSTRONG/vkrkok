@@ -1,0 +1,634 @@
+{
+  "base": "98d607068f9f92b51e281f0e285001771d72d253",
+  "hosts": {
+    "train": [
+      "1cfresh.com",
+      "apple.com",
+      "apsanet.org",
+      "archive.org",
+      "bbc.co.uk",
+      "bokardo.com",
+      "brianyu.me",
+      "buildinggreen.com",
+      "c-span.org",
+      "cfinst.org",
+      "cppreference.com",
+      "cs50.ai",
+      "cs50.courses",
+      "cs50.io",
+      "dirksencenter.org",
+      "edx.org",
+      "eia.gov",
+      "etamu.edu",
+      "fec.gov",
+      "genome.gov",
+      "github.com",
+      "google.com",
+      "harvard.edu",
+      "house.gov",
+      "htmlbook.ru",
+      "itmanagement.ru",
+      "jmarshall.com",
+      "microsoft.com",
+      "mit.edu",
+      "msu.ru",
+      "networkworld.com",
+      "nih.gov",
+      "obooko.com",
+      "pgslotsm.com",
+      "python.org",
+      "pythontutor.ru",
+      "resilience.org",
+      "revealnews.org",
+      "rsl.ru",
+      "stanford.edu",
+      "statuspage.io",
+      "stonybrook.edu",
+      "t.me",
+      "tamuc.edu",
+      "ted.com",
+      "thecre.com",
+      "tsu.ru",
+      "tusur.ru",
+      "umich.edu",
+      "unn.ru",
+      "utexas.edu",
+      "utoronto.ca",
+      "w3schools.com",
+      "washington.edu",
+      "wikipedia.org"
+    ],
+    "validation": [
+      "algorithmica.org",
+      "nsu.ru",
+      "princeton.edu",
+      "spbstu.ru"
+    ],
+    "test": [
+      "cam.ac.uk",
+      "cmu.edu",
+      "cornell.edu",
+      "intuit.ru",
+      "itmo.ru",
+      "sfedu.ru",
+      "ucsd.edu"
+    ]
+  },
+  "files": {
+    "train.json": "bc1dea195c4ea340e2b3d68aa483a9105b4678fa12e56de269b6d3377166dbb6",
+    "validation.json": "01640ca2b671b24ee7a7796f86ddde4f065498f6a84234686dc7b7b6edebf95a",
+    "test.json": "d7212d068018db9643495dc7383546214e47160ab373635fa7af2b90b50b22ed"
+  },
+  "snapshots": {
+    "total": 469,
+    "usable_by_minimum_text_and_language": 389,
+    "outcomes": {
+      "test/Недостаточно текста": 1,
+      "test/Недоступно": 1,
+      "test/Отказ в доступе": 9,
+      "test/Слишком большой ответ": 1,
+      "test/Таймаут": 3,
+      "test/Текст извлечён": 128,
+      "test/Требуется вход": 3,
+      "train/Ошибка HTTP": 1,
+      "train/Таймаут": 28,
+      "train/Текст извлечён": 167,
+      "validation/Ограничение robots.txt": 14,
+      "validation/Отказ в доступе": 1,
+      "validation/Ошибка HTTP": 1,
+      "validation/Текст извлечён": 111
+    }
+  },
+  "splits": {
+    "train": {
+      "n": 413,
+      "hosts": {
+        "msu.ru": {
+          "0": 5,
+          "1": 4
+        },
+        "washington.edu": {
+          "0": 5,
+          "1": 1
+        },
+        "tsu.ru": {
+          "0": 38
+        },
+        "umich.edu": {
+          "0": 6,
+          "1": 9
+        },
+        "python.org": {
+          "0": 1,
+          "1": 10
+        },
+        "htmlbook.ru": {
+          "1": 34,
+          "0": 2
+        },
+        "pythontutor.ru": {
+          "1": 41
+        },
+        "harvard.edu": {
+          "0": 39,
+          "1": 11
+        },
+        "bokardo.com": {
+          "1": 1
+        },
+        "rsl.ru": {
+          "0": 1
+        },
+        "cppreference.com": {
+          "0": 1
+        },
+        "wikipedia.org": {
+          "1": 3
+        },
+        "jmarshall.com": {
+          "1": 1
+        },
+        "stanford.edu": {
+          "0": 33,
+          "1": 31
+        },
+        "mit.edu": {
+          "0": 72,
+          "1": 11
+        },
+        "nih.gov": {
+          "0": 1
+        },
+        "archive.org": {
+          "1": 1,
+          "0": 1
+        },
+        "bbc.co.uk": {
+          "1": 1
+        },
+        "buildinggreen.com": {
+          "0": 1
+        },
+        "c-span.org": {
+          "0": 1
+        },
+        "cfinst.org": {
+          "0": 1,
+          "1": 1
+        },
+        "pgslotsm.com": {
+          "0": 1
+        },
+        "utexas.edu": {
+          "1": 2
+        },
+        "dirksencenter.org": {
+          "0": 1
+        },
+        "fec.gov": {
+          "0": 1
+        },
+        "house.gov": {
+          "0": 1
+        },
+        "utoronto.ca": {
+          "0": 5
+        },
+        "itmanagement.ru": {
+          "0": 1
+        },
+        "resilience.org": {
+          "1": 1
+        },
+        "etamu.edu": {
+          "0": 1
+        },
+        "ted.com": {
+          "0": 2
+        },
+        "thecre.com": {
+          "1": 1
+        },
+        "apple.com": {
+          "0": 1
+        },
+        "brianyu.me": {
+          "0": 1
+        },
+        "cs50.ai": {
+          "0": 1
+        },
+        "cs50.courses": {
+          "0": 1
+        },
+        "statuspage.io": {
+          "0": 1
+        },
+        "unn.ru": {
+          "0": 1
+        },
+        "1cfresh.com": {
+          "0": 1
+        },
+        "tusur.ru": {
+          "0": 5
+        },
+        "github.com": {
+          "0": 2
+        },
+        "tamuc.edu": {
+          "0": 1
+        },
+        "microsoft.com": {
+          "1": 1
+        },
+        "cs50.io": {
+          "1": 1
+        },
+        "google.com": {
+          "0": 1
+        },
+        "t.me": {
+          "0": 1
+        },
+        "apsanet.org": {
+          "0": 1
+        },
+        "edx.org": {
+          "0": 1
+        },
+        "eia.gov": {
+          "1": 1
+        },
+        "genome.gov": {
+          "0": 1
+        },
+        "networkworld.com": {
+          "1": 1
+        },
+        "obooko.com": {
+          "0": 1
+        },
+        "revealnews.org": {
+          "0": 1
+        },
+        "w3schools.com": {
+          "1": 1
+        },
+        "stonybrook.edu": {
+          "0": 1
+        }
+      },
+      "languages": {
+        "ru": {
+          "0": 55,
+          "1": 89
+        },
+        "en": {
+          "0": 189,
+          "1": 80
+        }
+      },
+      "origins": {
+        "new_course_snapshot": 66,
+        "train_only_reference": 88,
+        "prior_web_development": 259
+      }
+    },
+    "validation": {
+      "n": 106,
+      "hosts": {
+        "spbstu.ru": {
+          "0": 27
+        },
+        "princeton.edu": {
+          "0": 16,
+          "1": 21
+        },
+        "algorithmica.org": {
+          "0": 6,
+          "1": 35
+        },
+        "nsu.ru": {
+          "0": 1
+        }
+      },
+      "languages": {
+        "ru": {
+          "0": 34,
+          "1": 35
+        },
+        "en": {
+          "0": 16,
+          "1": 21
+        }
+      },
+      "origins": {
+        "new_course_snapshot": 106
+      }
+    },
+    "test": {
+      "n": 118,
+      "hosts": {
+        "cornell.edu": {
+          "1": 38,
+          "0": 3
+        },
+        "ucsd.edu": {
+          "0": 1
+        },
+        "sfedu.ru": {
+          "0": 29,
+          "1": 3
+        },
+        "intuit.ru": {
+          "1": 4,
+          "0": 3
+        },
+        "itmo.ru": {
+          "0": 11,
+          "1": 19
+        },
+        "cam.ac.uk": {
+          "0": 2
+        },
+        "cmu.edu": {
+          "0": 5
+        }
+      },
+      "languages": {
+        "en": {
+          "1": 38,
+          "0": 11
+        },
+        "ru": {
+          "0": 43,
+          "1": 26
+        }
+      },
+      "origins": {
+        "new_course_snapshot": 118
+      }
+    }
+  },
+  "exclusions": {
+    "test/ambiguous": 5,
+    "test/near/test": 2,
+    "test/exact/test": 1,
+    "train/ambiguous": 1,
+    "train/exact/train": 1,
+    "train_supplement/exact/train_supplement": 1,
+    "old_development/reserved_domain": 1
+  },
+  "sources": [
+    {
+      "split": "train",
+      "institution": "Washington",
+      "language": "en",
+      "prefix": "/courses/cse154/20au",
+      "url": "https://courses.cs.washington.edu/courses/cse154/20au/syllabus/index.html"
+    },
+    {
+      "split": "train",
+      "institution": "Michigan",
+      "language": "en",
+      "prefix": "/~weimerw/2025-481F",
+      "url": "https://web.eecs.umich.edu/~weimerw/2025-481F/"
+    },
+    {
+      "split": "train",
+      "institution": "MGU",
+      "language": "ru",
+      "prefix": "/LecturesCMC/PythonIntro2026",
+      "url": "https://www.uneex.org/LecturesCMC/PythonIntro2026"
+    },
+    {
+      "split": "train",
+      "institution": "MGU",
+      "language": "ru",
+      "prefix": "/",
+      "url": "https://algorithm.cs.msu.ru/"
+    },
+    {
+      "split": "train",
+      "institution": "TSU",
+      "language": "ru",
+      "prefix": "/EEResources/",
+      "url": "https://old.math.tsu.ru/EEResources/index.php"
+    },
+    {
+      "split": "train",
+      "institution": "TSU",
+      "language": "ru",
+      "prefix": "/ru/",
+      "url": "https://lib.tsu.ru/ru/elektronnye-resursy"
+    },
+    {
+      "split": "validation",
+      "institution": "Princeton",
+      "language": "en",
+      "prefix": "/courses/archive/fall26/cos226",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall26/cos226/syllabus.php"
+    },
+    {
+      "split": "validation",
+      "institution": "Princeton",
+      "language": "en",
+      "prefix": "/",
+      "url": "https://algs4.cs.princeton.edu/home/"
+    },
+    {
+      "split": "validation",
+      "institution": "SPbPU",
+      "language": "ru",
+      "prefix": "/",
+      "url": "https://elib.spbstu.ru/"
+    },
+    {
+      "split": "validation",
+      "institution": "NSU",
+      "language": "ru",
+      "prefix": "/rp/",
+      "url": "https://sesc.nsu.ru/rp/"
+    },
+    {
+      "split": "validation",
+      "institution": "Algorithmica",
+      "language": "ru",
+      "prefix": "/cs/",
+      "url": "https://ru.algorithmica.org/cs/"
+    },
+    {
+      "split": "test",
+      "institution": "Cornell",
+      "language": "en",
+      "prefix": "/courses/cs3110/2025sp",
+      "url": "https://www.cs.cornell.edu/courses/cs3110/2025sp/"
+    },
+    {
+      "split": "test",
+      "institution": "Cornell",
+      "language": "en",
+      "prefix": "/textbook",
+      "url": "https://cs3110.github.io/textbook/chapters/intro/3110.html"
+    },
+    {
+      "split": "test",
+      "institution": "Chicago",
+      "language": "en",
+      "prefix": "/archive/2018/winter/15100-1",
+      "url": "https://www.classes.cs.uchicago.edu/archive/2018/winter/15100-1/"
+    },
+    {
+      "split": "test",
+      "institution": "Cambridge",
+      "language": "en",
+      "prefix": "/teaching/2425/UnixTools",
+      "url": "https://www.cl.cam.ac.uk/teaching/2425/UnixTools/materials.html"
+    },
+    {
+      "split": "test",
+      "institution": "UCSD",
+      "language": "en",
+      "prefix": "/~kube/cls/100",
+      "url": "https://cseweb.ucsd.edu/~kube/cls/100/lectures.html"
+    },
+    {
+      "split": "test",
+      "institution": "SFedU",
+      "language": "ru",
+      "prefix": "/",
+      "url": "https://edu-mmcs.sfedu.ru/course/view.php?id=810"
+    },
+    {
+      "split": "test",
+      "institution": "SFedU",
+      "language": "ru",
+      "prefix": "/",
+      "url": "https://edu-mmcs.sfedu.ru/course/view.php?id=333"
+    },
+    {
+      "split": "test",
+      "institution": "SFedU",
+      "language": "ru",
+      "prefix": "/",
+      "url": "https://edu-mmcs.sfedu.ru/course/view.php?id=324"
+    },
+    {
+      "split": "test",
+      "institution": "NOI",
+      "language": "ru",
+      "prefix": "/studies/courses/33/33",
+      "url": "https://intuit.ru/studies/courses/33/33/info"
+    },
+    {
+      "split": "test",
+      "institution": "NOI",
+      "language": "ru",
+      "prefix": "/studies/courses/34/34",
+      "url": "https://intuit.ru/studies/courses/34/34/info"
+    },
+    {
+      "split": "test",
+      "institution": "NOI",
+      "language": "ru",
+      "prefix": "/studies/courses/35/35",
+      "url": "https://intuit.ru/studies/courses/35/35/info"
+    },
+    {
+      "split": "test",
+      "institution": "NOI",
+      "language": "ru",
+      "prefix": "/",
+      "url": "https://intuit.ru/programs/kompyuternye_nauki/webdesigniu198/htmlintro/"
+    },
+    {
+      "split": "test",
+      "institution": "NOI",
+      "language": "ru",
+      "prefix": "/personal/program/",
+      "url": "https://intuit.ru/personal/program/htmlbasics943/empty/vvedenie_v_html_234/"
+    },
+    {
+      "split": "test",
+      "institution": "NOI",
+      "language": "ru",
+      "prefix": "/personal/program/",
+      "url": "https://intuit.ru/personal/program/wenochudpo918/xml/praktikum_144/"
+    },
+    {
+      "split": "test",
+      "institution": "MAXimal",
+      "language": "ru",
+      "prefix": "/algo/",
+      "url": "https://e-maxx.ru/algo/"
+    },
+    {
+      "split": "test",
+      "institution": "ITMO",
+      "language": "ru",
+      "prefix": "/wiki/",
+      "url": "https://nerc.itmo.ru/wiki/index.php?title=Заглавная_страница"
+    },
+    {
+      "split": "test",
+      "institution": "ITMO",
+      "language": "ru",
+      "prefix": "/teaching/",
+      "url": "https://neerc.ifmo.ru/teaching/disalgo/algo/autumn/"
+    },
+    {
+      "split": "test",
+      "institution": "Carnegie Mellon",
+      "language": "en",
+      "prefix": "/~15122-archive/n26/",
+      "url": "https://www.cs.cmu.edu/~15122-archive/n26/handouts.shtml"
+    },
+    {
+      "split": "train",
+      "institution": "PythonTutor (рекомендован ЮФУ)",
+      "language": "ru",
+      "prefix": "/lessons/",
+      "url": "https://pythontutor.ru/lessons/ifelse/"
+    },
+    {
+      "split": "train",
+      "institution": "PythonTutor (рекомендован ЮФУ)",
+      "language": "ru",
+      "prefix": "/lessons/",
+      "url": "https://pythontutor.ru/lessons/while/"
+    },
+    {
+      "split": "train",
+      "institution": "HTMLBook (рекомендован КФУ)",
+      "language": "ru",
+      "prefix": "/html/",
+      "url": "https://htmlbook.ru/html/"
+    },
+    {
+      "split": "train",
+      "institution": "Python Documentation",
+      "language": "ru",
+      "prefix": "/ru/3.13/tutorial/",
+      "url": "https://docs.python.org/ru/3.13/tutorial/"
+    }
+  ],
+  "criteria": "На странице видны собственные объяснения, примеры, определения, задачи, решения или предметная инструкция. Для страниц новостей, карточек, списков материалов, интерфейсов, расписаний и политик без такого содержимого используется класс 0. При недостаточных или неоднозначных фрагментах метка остаётся пустой. Решения приняты по локальным снимкам до прогнозов, включая страницы одной серии и пограничные случаи. Второй кодировщик отсутствует.",
+  "selection_protocol_sha256": "0c9ac64e90f52abfb723f7629c59cd5126748e9867456928c800517d5a027fda",
+  "source_manifest_sha256": "fb325f47ca5100016e935aa3cc1641ac954ba9fa193e89e620621b618637367a",
+  "annotated_snapshots_sha256": "0faaefe3259b81551e91ff5c36329ecdf60e69bac27eedb3ab5b48432799e635",
+  "label_record_sha256": "3896b2967beed6829540d4a859fb97364235d253c7911e79eef7cbd564cdcf01",
+  "supplement_sha256": {
+    "supplement_sources.tsv": "9fb4b94adaef4a60a4a02105331e7533628c53cf159f9128d2ec862524aca382",
+    "supplement_candidates.json": "69fff7760feea36b4c6138f80a2baf1a6439b0c8b9b8ed3b1de84a4d4a90d0ea",
+    "supplement_review.json": "c5fcd96dbff3f602ea9e308ae0d39dae670eb761e360f98a9a37d07b5e611e06"
+  },
+  "legacy_corpus": {
+    "39b4a320674c4d86a09c785ac0293e9e/test": "1bfecbbc8973e93317135f2cd9d1e2d848f49a4ee3f3399466eaf7fca754a1d1",
+    "39b4a320674c4d86a09c785ac0293e9e/train": "6469e53a23b6973e7100570a5c01c6d4701c1d7e1766482a1379286e1a650aba",
+    "39b4a320674c4d86a09c785ac0293e9e/validation": "702c50c9080b12c0e76eca464872a51f481868eb04d135745558be7c61d137e6",
+    "ee02921c391246969b07bfe03423987c/test": "8df622cf3ca08dccb1ec5a2bc053ab8bb614f7106caa175a46db03c0fe977b3a",
+    "ee02921c391246969b07bfe03423987c/train": "6469e53a23b6973e7100570a5c01c6d4701c1d7e1766482a1379286e1a650aba",
+    "ee02921c391246969b07bfe03423987c/validation": "702c50c9080b12c0e76eca464872a51f481868eb04d135745558be7c61d137e6"
+  }
+}
