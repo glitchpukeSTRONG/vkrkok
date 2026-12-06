@@ -1,0 +1,126 @@
+{
+  "control": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+  "inputs_sha256": {
+    "sources.tsv": "011cf501073c3b1e1a62b6cc3044a2fa30e7bba9b0c5ee486bcdb121afb4939a",
+    "review.json": "e6fcfd04a4e8a4b62b7b1d6bc0816f95a00c929fb94b6b88293eb852512b558c",
+    "candidates.json": "0a656cb7ef98a8d2cdb66bfcc2e289684cf40014edcfef0a170b0e7745b11756"
+  },
+  "captured": 247,
+  "eligible": 153,
+  "outcomes": {
+    "calibration/Недоступно": 6,
+    "calibration/Неподдерживаемый формат": 10,
+    "calibration/Отказ в доступе": 7,
+    "calibration/Текст извлечён": 42,
+    "holdout/Неподдерживаемый формат": 4,
+    "holdout/Отказ в доступе": 12,
+    "holdout/Ошибка HTTP": 2,
+    "holdout/Служебная страница": 1,
+    "holdout/Таймаут": 4,
+    "holdout/Текст извлечён": 95,
+    "tune/Недостаточно текста": 1,
+    "tune/Недоступно": 2,
+    "tune/Неподдерживаемый формат": 16,
+    "tune/Текст извлечён": 45
+  },
+  "cohorts": {
+    "calibration": {
+      "size": 34,
+      "hosts": {
+        "chalmers.se": {
+          "0": 8,
+          "1": 8
+        },
+        "hse.ru": {
+          "0": 1
+        },
+        "tufts.edu": {
+          "0": 15,
+          "1": 2
+        }
+      },
+      "languages": {
+        "en": {
+          "0": 23,
+          "1": 10
+        },
+        "ru": {
+          "0": 1
+        }
+      }
+    },
+    "tune": {
+      "size": 36,
+      "hosts": {
+        "illinois.edu": {
+          "1": 20,
+          "0": 6
+        },
+        "ox.ac.uk": {
+          "0": 2
+        },
+        "wisc.edu": {
+          "0": 4,
+          "1": 4
+        }
+      },
+      "languages": {
+        "en": {
+          "1": 24,
+          "0": 12
+        }
+      }
+    },
+    "holdout": {
+      "size": 72,
+      "hosts": {
+        "bmstu.ru": {
+          "0": 2
+        },
+        "brown.edu": {
+          "1": 18,
+          "0": 7
+        },
+        "helsinki.fi": {
+          "1": 7,
+          "0": 6
+        },
+        "umd.edu": {
+          "0": 13
+        },
+        "uni-freiburg.de": {
+          "0": 3
+        },
+        "upenn.edu": {
+          "1": 14,
+          "0": 2
+        }
+      },
+      "languages": {
+        "ru": {
+          "0": 2
+        },
+        "en": {
+          "1": 39,
+          "0": 31
+        }
+      }
+    }
+  },
+  "shard_sha256": {
+    "calibration.json": "fd23c0c582d7ec40a6b70db3da42de5388e5cfdc5e00674c6808028b01866e7e",
+    "holdout.json": "b40aced94cf16a1f49ba1bc9e92ec56b69e1bc0658723f5067cc8409d459d479",
+    "tune.json": "4d7e91261edd86a01ca1bb14f4823786927aba570d53a163c6620f50aec7e2c9"
+  },
+  "excluded": {
+    "holdout/ambiguous": 2,
+    "holdout/exact/holdout": 1,
+    "holdout/previous_or_duplicate_url": 1,
+    "tune/previous_or_duplicate_url": 1,
+    "calibration/ambiguous": 3,
+    "calibration/previous_or_duplicate_url": 2,
+    "calibration/exact/calibration": 1
+  },
+  "prior_corpus_files": 6,
+  "annotation": "preliminary content review before predictions"
+}

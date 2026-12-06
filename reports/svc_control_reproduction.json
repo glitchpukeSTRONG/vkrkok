@@ -1,0 +1,77 @@
+{
+  "control_commit": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+  "seed": 42,
+  "input_manifest_sha256": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+  "input_sha256": {
+    "train.json": "bc1dea195c4ea340e2b3d68aa483a9105b4678fa12e56de269b6d3377166dbb6",
+    "validation.json": "01640ca2b671b24ee7a7796f86ddde4f065498f6a84234686dc7b7b6edebf95a",
+    "test.json": "d7212d068018db9643495dc7383546214e47160ab373635fa7af2b90b50b22ed"
+  },
+  "files_used": [
+    "split_manifest.json",
+    "train.json",
+    "validation.json"
+  ],
+  "train_rows": 413,
+  "validation_rows": 106,
+  "vectorizer": {
+    "input": "title newline headings newline normalized visible text",
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "lowercase": true,
+    "min_df": 2,
+    "max_features": 32000,
+    "sublinear_tf": true,
+    "smooth_idf": true,
+    "norm": "l2",
+    "dtype": "float32"
+  },
+  "linear_svc": {
+    "C": 0.5,
+    "class_weight": null,
+    "loss": "squared_hinge",
+    "penalty": "l2",
+    "dual": "auto",
+    "max_iter": 1600
+  },
+  "runtime": {
+    "colab": false,
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpus": 12,
+    "nvidia_inventory": [
+      "NVIDIA GeForce RTX 3060, 616.92"
+    ],
+    "backend": "CPU",
+    "gpu_used_by_algorithm": false,
+    "declared_threads": 3,
+    "versions": {
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "training_and_validation_seconds": 2.03483089999645,
+  "budget_seconds": 14400,
+  "threshold_raw_margin": 0.030661304075191506,
+  "metrics_validation": {
+    "n": 106,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "recall": 1.0,
+    "tn": 50,
+    "fp": 0,
+    "fn": 0,
+    "tp": 56
+  },
+  "artifacts_sha256": {
+    "svc.npz": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58",
+    "svc.json": "54d3b96b96718db167becd53af80010031f101942ca2be2dcd898441e8f89c42"
+  }
+}
