@@ -1,0 +1,166 @@
+{
+  "functional_commit": "f08101cda10c0510a2a125f6adea0f076070ff2b",
+  "release": "343d13a447e4b31b27438089d540ae4a14cb2157",
+  "regression_tests_passed": 121,
+  "isolated_gui": {
+    "validation_rows": 106,
+    "fit_real_pinned_corpus": true,
+    "accepted_existing_model_after_reject": true,
+    "save_import_and_validation": true,
+    "confirmed_candidate_audit": true,
+    "restart_and_rollback": true,
+    "primary_profiles_unchanged": true,
+    "checked_primary_profile_files": 1
+  },
+  "code": {
+    "entrypoint": {
+      "files": 1,
+      "logical_statements": 18,
+      "russian_comments": 0,
+      "russian_docstrings": 1
+    },
+    "app": {
+      "files": 10,
+      "logical_statements": 1301,
+      "russian_comments": 9,
+      "russian_docstrings": 9
+    },
+    "ml": {
+      "files": 16,
+      "logical_statements": 1291,
+      "russian_comments": 11,
+      "russian_docstrings": 18
+    },
+    "distribution": {
+      "files": 3,
+      "logical_statements": 131,
+      "russian_comments": 0,
+      "russian_docstrings": 3
+    },
+    "tests": {
+      "files": 12,
+      "logical_statements": 785,
+      "russian_comments": 4,
+      "russian_docstrings": 3
+    }
+  },
+  "core_logical_statements": 2610,
+  "code_authorship_verified": false,
+  "style": {
+    "tool": "pycodestyle 2.14.0",
+    "scope": [
+      "main.py",
+      "app",
+      "ml",
+      "distribution"
+    ],
+    "E128": 1,
+    "E203": 1,
+    "E306": 1,
+    "E402": 1,
+    "E501": 436
+  },
+  "corpus": {
+    "splits": {
+      "train": {
+        "rows": 413,
+        "columns_present_in_every_row": [
+          "final",
+          "headings",
+          "host",
+          "id",
+          "label",
+          "language",
+          "provenance",
+          "sha256",
+          "text",
+          "title",
+          "url"
+        ],
+        "labels": {
+          "0": 244,
+          "1": 169
+        },
+        "languages": {
+          "ru": 144,
+          "en": 269
+        },
+        "domains": 55,
+        "repeated_text_sha256": 0,
+        "repeated_final_url": 0
+      },
+      "validation": {
+        "rows": 106,
+        "columns_present_in_every_row": [
+          "final",
+          "headings",
+          "host",
+          "id",
+          "label",
+          "language",
+          "provenance",
+          "sha256",
+          "text",
+          "title",
+          "url"
+        ],
+        "labels": {
+          "0": 50,
+          "1": 56
+        },
+        "languages": {
+          "ru": 69,
+          "en": 37
+        },
+        "domains": 4,
+        "repeated_text_sha256": 0,
+        "repeated_final_url": 0
+      },
+      "test": {
+        "rows": 118,
+        "columns_present_in_every_row": [
+          "final",
+          "headings",
+          "host",
+          "id",
+          "label",
+          "language",
+          "provenance",
+          "sha256",
+          "text",
+          "title",
+          "url"
+        ],
+        "labels": {
+          "1": 64,
+          "0": 54
+        },
+        "languages": {
+          "en": 49,
+          "ru": 69
+        },
+        "domains": 7,
+        "repeated_text_sha256": 0,
+        "repeated_final_url": 0
+      }
+    },
+    "overlap": {
+      "train/validation": {
+        "host": 0,
+        "sha256": 0,
+        "final": 0
+      },
+      "train/test": {
+        "host": 0,
+        "sha256": 0,
+        "final": 0
+      },
+      "validation/test": {
+        "host": 0,
+        "sha256": 0,
+        "final": 0
+      }
+    }
+  },
+  "approved_https_production_corpus_url_available": false
+}
