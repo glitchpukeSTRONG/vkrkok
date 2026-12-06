@@ -70,4 +70,4 @@ python -m ml.domain evaluate --dest data/domain-new
 
 [Архитектура и модели](docs/architecture.md) · [Технические требования](docs/specification.md) · [Проверки](docs/testing.md) · [Исследование ссылок из университетских программ](docs/rpd_research.md) · [Источники данных и лицензии](docs/data_sources.md).
 
-[Аудит обучающего корпуса](docs/classifier_corpus_audit.md) · [Разделение по доменам](docs/domain_education_corpus.md) · [Сравнение новых классификаторов](docs/domain_classifier_experiment.md).
+[Аудит обучающего корпуса](docs/classifier_corpus_audit.md) · [Разделение по доменам](docs/domain_education_corpus.md) · [Сравнение новых классификаторов](docs/domain_classifier_experiment.md) · [Независимая проверка и калибровка LinearSVC](docs/svc_release_results.md).

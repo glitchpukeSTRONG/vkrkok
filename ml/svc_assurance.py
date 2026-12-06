@@ -35,7 +35,10 @@ MIXED_NAVIGATION = (
 )
 SERVICE_HTML = {
     "login": '<main><h1>Sign in</h1><form><input type="password"></form></main>',
-    "browser_challenge": "<main><h1>Checking your browser</h1><p>Just a moment...</p></main>",
+    "browser_challenge_message": "<main><h1>Just a moment…</h1>Verify you are human.</main>",
+    "browser_challenge_unrecognized_title": (
+        "<main><h1>Checking your browser</h1><p>Just a moment...</p></main>"
+    ),
     "missing": "<main><h1>Page not found</h1><p>The page you requested could not be found.</p></main>",
     "empty": "<html><title>Lecture notes</title><script src='index.js'></script></html>",
 }
@@ -201,7 +204,7 @@ def stress(model, rows, params, width):
         report[mode] = dict(
             raw_sign_changes=int(((margins >= model.threshold) != p0).sum()),
             insufficient=int((~enough).sum()),
-            base_policy=selective(y, select(p, params["center"], width, enough), content(rows)),
+            base_policy=selective(y, select(p, params["center"], width, enough), content(changed)),
         )
     report["service_html"] = {}
     class Recorded:

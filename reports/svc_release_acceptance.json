@@ -1,0 +1,450 @@
+{
+  "source_base_commit": "ad8a6199bb683547b20cbc1e23108ced86dd64e3",
+  "source_overrides_sha256": {
+    "ml/svc_assurance.py": "d7dbc897790a36b520ba041f98e35b7e642c17972ab2a6e7d82292a51a1c5362"
+  },
+  "project_files": 94,
+  "requirements_sha256": "8605e967bc1186d30e55fbcf804834c5f7475134bd2c49a44b674b032b562670",
+  "requirements_verified": 48,
+  "qt_platform": "offscreen",
+  "pip_check": "No broken requirements found.",
+  "runtime": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "architecture": "64bit",
+    "qt": "6.12.1",
+    "clean_environment": true,
+    "versions": {
+      "anyio": "4.16.0",
+      "beautifulsoup4": "4.15.0",
+      "catboost": "1.2.10",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "et_xmlfile": "2.0.0",
+      "fonttools": "4.69.1",
+      "graphviz": "0.21",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "idna": "3.21",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "narwhals": "2.30.0",
+      "numpy": "2.5.5",
+      "openpyxl": "3.1.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "Protego": "0.7.0",
+      "pyarrow": "26.0.1",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "PySide6": "6.12.1",
+      "PySide6_Addons": "6.12.1",
+      "PySide6_Essentials": "6.12.1",
+      "PySide6_Pdf": "6.12.1.140",
+      "PySide6_WebEngine": "6.12.1.140",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "shiboken6": "6.12.1",
+      "six": "1.17.0",
+      "soupsieve": "4.1.4",
+      "threadpoolctl": "3.8.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "models": [
+      {
+        "package": "39b4a320674c4d86a09c785ac0293e9e",
+        "active": true,
+        "model": "model1",
+        "probability": 0.04480215907096863,
+        "decision": "Кандидат на пересмотр"
+      },
+      {
+        "package": "39b4a320674c4d86a09c785ac0293e9e",
+        "active": true,
+        "model": "model2",
+        "probability": 0.2140428173397544,
+        "decision": "Ручная проверка"
+      },
+      {
+        "package": "ee02921c391246969b07bfe03423987c",
+        "active": false,
+        "model": "model1",
+        "probability": 0.041186507791280746,
+        "decision": "Кандидат на пересмотр"
+      },
+      {
+        "package": "ee02921c391246969b07bfe03423987c",
+        "active": false,
+        "model": "model2",
+        "probability": 0.06240013172720644,
+        "decision": "Кандидат на пересмотр"
+      }
+    ]
+  },
+  "main_py_started": true,
+  "database_created": true,
+  "sqlite_user_version": 2,
+  "pytest": "84 passed in 6.06s",
+  "tests_passed": 84,
+  "candidate_package": {
+    "format": "JSON + NPZ",
+    "shape": [
+      32000
+    ],
+    "pickle_needed": false,
+    "checked_control_scores": 106,
+    "max_abs_margin_difference": 0.0,
+    "decisions_equal": true,
+    "consumed_by_default_application": false,
+    "hashes": {
+      "svc.json": "54d3b96b96718db167becd53af80010031f101942ca2be2dcd898441e8f89c42",
+      "svc.npz": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58"
+    },
+    "size_bytes": 889135
+  },
+  "application_benchmark": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpus": 12,
+    "active_model_package": "39b4a320674c4d86a09c785ac0293e9e",
+    "repeats": 1,
+    "hosts": 72,
+    "http_body_bytes": 9912,
+    "server_delay_s": 0.025,
+    "rss_sampling_s": 0.025,
+    "results": [
+      {
+        "arm": "rules",
+        "addresses": 100,
+        "median": {
+          "audit_s": 0.9706,
+          "sqlite_s": 0.5381,
+          "read_xlsx_s": 0.0467,
+          "total_s": 1.5554,
+          "audit_urls_s": 103.0247,
+          "rss_before_mib": 160.1016,
+          "rss_peak_mib": 164.1289,
+          "rss_increase_mib": 4.0273
+        },
+        "measurements": [
+          {
+            "audit_s": 0.9706413000094471,
+            "sqlite_s": 0.5380603999947198,
+            "read_xlsx_s": 0.04667900000640657,
+            "total_s": 1.5553807000105735,
+            "audit_urls_s": 103.02467038959368,
+            "rss_before_mib": 160.1015625,
+            "rss_peak_mib": 164.12890625,
+            "rss_increase_mib": 4.02734375,
+            "outcomes": {
+              "Текст извлечён": 70,
+              "Ошибка HTTP": 10,
+              "Ограничение robots.txt": 10,
+              "Требуется вход": 10
+            }
+          }
+        ]
+      },
+      {
+        "arm": "rules",
+        "addresses": 500,
+        "median": {
+          "audit_s": 5.1614,
+          "sqlite_s": 2.776,
+          "read_xlsx_s": 0.1591,
+          "total_s": 8.0965,
+          "audit_urls_s": 96.8723,
+          "rss_before_mib": 164.1172,
+          "rss_peak_mib": 167.7695,
+          "rss_increase_mib": 3.6523
+        },
+        "measurements": [
+          {
+            "audit_s": 5.161431899992749,
+            "sqlite_s": 2.7759997000102885,
+            "read_xlsx_s": 0.15910609999264125,
+            "total_s": 8.096537699995679,
+            "audit_urls_s": 96.87234273122976,
+            "rss_before_mib": 164.1171875,
+            "rss_peak_mib": 167.76953125,
+            "rss_increase_mib": 3.65234375,
+            "outcomes": {
+              "Текст извлечён": 350,
+              "Ошибка HTTP": 50,
+              "Ограничение robots.txt": 50,
+              "Требуется вход": 50
+            }
+          }
+        ]
+      },
+      {
+        "arm": "rules",
+        "addresses": 1000,
+        "median": {
+          "audit_s": 10.1124,
+          "sqlite_s": 5.4548,
+          "read_xlsx_s": 0.3054,
+          "total_s": 15.8725,
+          "audit_urls_s": 98.8888,
+          "rss_before_mib": 167.75,
+          "rss_peak_mib": 174.1836,
+          "rss_increase_mib": 6.4336
+        },
+        "measurements": [
+          {
+            "audit_s": 10.112365400011186,
+            "sqlite_s": 5.45477640000172,
+            "read_xlsx_s": 0.30540209999890067,
+            "total_s": 15.872543900011806,
+            "audit_urls_s": 98.88883168708419,
+            "rss_before_mib": 167.75,
+            "rss_peak_mib": 174.18359375,
+            "rss_increase_mib": 6.43359375,
+            "outcomes": {
+              "Текст извлечён": 700,
+              "Ошибка HTTP": 100,
+              "Ограничение robots.txt": 100,
+              "Требуется вход": 100
+            }
+          }
+        ]
+      },
+      {
+        "arm": "model1",
+        "addresses": 100,
+        "median": {
+          "audit_s": 1.1814,
+          "sqlite_s": 0.567,
+          "read_xlsx_s": 0.0439,
+          "total_s": 1.7924,
+          "audit_urls_s": 84.6425,
+          "rss_before_mib": 172.3672,
+          "rss_peak_mib": 172.7422,
+          "rss_increase_mib": 0.375
+        },
+        "measurements": [
+          {
+            "audit_s": 1.1814393999957247,
+            "sqlite_s": 0.5670289999980014,
+            "read_xlsx_s": 0.04391860000032466,
+            "total_s": 1.7923869999940507,
+            "audit_urls_s": 84.6425131922652,
+            "rss_before_mib": 172.3671875,
+            "rss_peak_mib": 172.7421875,
+            "rss_increase_mib": 0.375,
+            "outcomes": {
+              "Оценено": 70,
+              "Ошибка HTTP": 10,
+              "Ограничение robots.txt": 10,
+              "Требуется вход": 10
+            }
+          }
+        ]
+      },
+      {
+        "arm": "model1",
+        "addresses": 500,
+        "median": {
+          "audit_s": 5.6406,
+          "sqlite_s": 2.7356,
+          "read_xlsx_s": 0.1637,
+          "total_s": 8.5398,
+          "audit_urls_s": 88.6438,
+          "rss_before_mib": 172.5117,
+          "rss_peak_mib": 174.1602,
+          "rss_increase_mib": 1.6484
+        },
+        "measurements": [
+          {
+            "audit_s": 5.64055000001099,
+            "sqlite_s": 2.7355584999895655,
+            "read_xlsx_s": 0.16372880000562873,
+            "total_s": 8.539837300006184,
+            "audit_urls_s": 88.64383792343403,
+            "rss_before_mib": 172.51171875,
+            "rss_peak_mib": 174.16015625,
+            "rss_increase_mib": 1.6484375,
+            "outcomes": {
+              "Оценено": 350,
+              "Ошибка HTTP": 50,
+              "Ограничение robots.txt": 50,
+              "Требуется вход": 50
+            }
+          }
+        ]
+      },
+      {
+        "arm": "model1",
+        "addresses": 1000,
+        "median": {
+          "audit_s": 10.7352,
+          "sqlite_s": 5.3964,
+          "read_xlsx_s": 0.3286,
+          "total_s": 16.4601,
+          "audit_urls_s": 93.1516,
+          "rss_before_mib": 174.1406,
+          "rss_peak_mib": 176.6562,
+          "rss_increase_mib": 2.5156
+        },
+        "measurements": [
+          {
+            "audit_s": 10.735183999990113,
+            "sqlite_s": 5.396385900006862,
+            "read_xlsx_s": 0.32855419999395963,
+            "total_s": 16.460124099990935,
+            "audit_urls_s": 93.15164043773456,
+            "rss_before_mib": 174.140625,
+            "rss_peak_mib": 176.65625,
+            "rss_increase_mib": 2.515625,
+            "outcomes": {
+              "Оценено": 700,
+              "Ошибка HTTP": 100,
+              "Ограничение robots.txt": 100,
+              "Требуется вход": 100
+            }
+          }
+        ]
+      },
+      {
+        "arm": "model2",
+        "addresses": 100,
+        "median": {
+          "audit_s": 1.3237,
+          "sqlite_s": 0.5665,
+          "read_xlsx_s": 0.0563,
+          "total_s": 1.9465,
+          "audit_urls_s": 75.5449,
+          "rss_before_mib": 181.6523,
+          "rss_peak_mib": 185.3047,
+          "rss_increase_mib": 3.6523
+        },
+        "measurements": [
+          {
+            "audit_s": 1.323715299993637,
+            "sqlite_s": 0.5664925000019139,
+            "read_xlsx_s": 0.05628119999892078,
+            "total_s": 1.9464889999944717,
+            "audit_urls_s": 75.54494535228284,
+            "rss_before_mib": 181.65234375,
+            "rss_peak_mib": 185.3046875,
+            "rss_increase_mib": 3.65234375,
+            "outcomes": {
+              "Оценено": 70,
+              "Ошибка HTTP": 10,
+              "Ограничение robots.txt": 10,
+              "Требуется вход": 10
+            }
+          }
+        ]
+      },
+      {
+        "arm": "model2",
+        "addresses": 500,
+        "median": {
+          "audit_s": 6.5166,
+          "sqlite_s": 2.684,
+          "read_xlsx_s": 0.1553,
+          "total_s": 9.3558,
+          "audit_urls_s": 76.7276,
+          "rss_before_mib": 183.4766,
+          "rss_peak_mib": 188.4102,
+          "rss_increase_mib": 4.9336
+        },
+        "measurements": [
+          {
+            "audit_s": 6.516558199989959,
+            "sqlite_s": 2.6839977000054205,
+            "read_xlsx_s": 0.15526879999379162,
+            "total_s": 9.35582469998917,
+            "audit_urls_s": 76.72761980408161,
+            "rss_before_mib": 183.4765625,
+            "rss_peak_mib": 188.41015625,
+            "rss_increase_mib": 4.93359375,
+            "outcomes": {
+              "Оценено": 350,
+              "Ошибка HTTP": 50,
+              "Ограничение robots.txt": 50,
+              "Требуется вход": 50
+            }
+          }
+        ]
+      },
+      {
+        "arm": "model2",
+        "addresses": 1000,
+        "median": {
+          "audit_s": 13.1191,
+          "sqlite_s": 5.3354,
+          "read_xlsx_s": 0.3371,
+          "total_s": 18.7916,
+          "audit_urls_s": 76.2249,
+          "rss_before_mib": 185.8047,
+          "rss_peak_mib": 189.3789,
+          "rss_increase_mib": 3.5742
+        },
+        "measurements": [
+          {
+            "audit_s": 13.11907099999371,
+            "sqlite_s": 5.335393800007296,
+            "read_xlsx_s": 0.33713369999895804,
+            "total_s": 18.791598499999964,
+            "audit_urls_s": 76.22490952297457,
+            "rss_before_mib": 185.8046875,
+            "rss_peak_mib": 189.37890625,
+            "rss_increase_mib": 3.57421875,
+            "outcomes": {
+              "Оценено": 700,
+              "Ошибка HTTP": 100,
+              "Ограничение robots.txt": 100,
+              "Требуется вход": 100
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "candidate_inference": {
+    "scope": "single-row candidate inference on retained snapshots, no I/O",
+    "measurements": {
+      "100": {
+        "score_seconds": 0.486094600011711,
+        "cases_per_second": 205.72127317931694,
+        "rss_before_mib": 219.30859375,
+        "rss_peak_mib": 220.8984375
+      },
+      "500": {
+        "score_seconds": 2.3000329000060447,
+        "cases_per_second": 217.38819475090378,
+        "rss_before_mib": 220.89453125,
+        "rss_peak_mib": 220.97265625
+      },
+      "1000": {
+        "score_seconds": 4.865608599997358,
+        "cases_per_second": 205.52413525422963,
+        "rss_before_mib": 220.96875,
+        "rss_peak_mib": 221.265625
+      }
+    }
+  },
+  "colab_t4": {
+    "executed": false,
+    "blocking_condition": "No authenticated Google session in the available Colab browser and no configured CLI credentials",
+    "local_notebook_checked": "source compiled; execution cells unevaluated in Colab",
+    "algorithm_expected_backend": "CPU"
+  }
+}
