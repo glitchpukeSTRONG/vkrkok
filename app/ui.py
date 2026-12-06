@@ -1,5 +1,6 @@
 import csv
 import sys
+import tempfile
 import threading
 from dataclasses import asdict
 from pathlib import Path
@@ -33,6 +34,10 @@ from app.export import HEADERS, export
 from app.fetcher import Fetcher
 from app.models import SVC_DIR, SVC_KEY, current_dir, load_model, read_json
 from app.storage import History
+from app.svc_package import (
+    import_package, metrics_rows, read_selection, save_candidate,
+    write_package, write_selection,
+)
 from ml.source import REPO, REV, repository
 
 STYLE = """
@@ -91,6 +96,15 @@ def button(text, action, primary=False):
         item.setObjectName("primary")
     item.clicked.connect(action)
     return item
+
+
+def svc_metric_summary(row):
+    return (
+        f"{row['n']} записей · Accuracy {row['accuracy']:.3f} · "
+        f"Macro F1 {row['macro_f1']:.3f} · "
+        f"Balanced Accuracy {row['balanced_accuracy']:.3f} · "
+        f"Recall класса 1 {row['recall']:.3f}"
+    )
 
 
 class Results(QWidget):
@@ -208,6 +222,16 @@ class Window(QMainWindow):
         self.state_root = Path(state_root) if state_root is not None else None
         self.history = History((self.state_root or self.root / "local") / "history.sqlite3")
         self.worker = self.training = self.package = None
+        self.svc_package = self.svc_pending = None
+        self.svc_metrics = {}
+        self.svc_candidate = None
+        self.svc_candidate_metrics = {}
+        self.svc_verified = False
+        self.svc_previous = None
+        self.svc_workspace = tempfile.TemporaryDirectory(
+            dir=self.history.path.parent, prefix="svc-",
+        )
+        self.svc_store = self.history.path.parent / "svc-models"
         self.setWindowTitle("EduAudit · Аудит образовательных страниц")
         self.resize(1150, 780)
         self.setMinimumWidth(950)
@@ -227,6 +251,7 @@ class Window(QMainWindow):
         self.model_tab()
         self.tabs.currentChanged.connect(self.tab_changed)
         self.refresh_models()
+        self.load_saved_selection()
         self.refresh_runs()
 
     @property
@@ -295,7 +320,11 @@ class Window(QMainWindow):
         self.stop.setEnabled(True)
         self.status.setText(f"Проверяются страницы · строк {len(items)}")
         name = self.models.currentData()
-        package = self.root / "models" / SVC_DIR if name == SVC_KEY else self.package
+        package = self.package
+        if name == SVC_KEY:
+            package = self.root / "models" / SVC_DIR
+        elif name == "svc-local":
+            package, name = self.svc_package, SVC_KEY
         self.worker = AuditWorker(self.history, items, package, name)
         self.worker.row.connect(self.add_result)
         self.worker.message.connect(self.status.setText)
@@ -380,20 +409,58 @@ class Window(QMainWindow):
         self.models.currentIndexChanged.connect(self.model_changed)
         self.dataset = QLineEdit(f"https://huggingface.co/datasets/{REPO}")
         self.revision = QLineEdit(REV)
+        self.svc_source = QLineEdit()
+        self.svc_source.setPlaceholderText(
+            "split_manifest.json, ZIP или прямая HTTPS-ссылка",
+        )
+        self.svc_digest = QLineEdit()
+        self.svc_digest.setPlaceholderText("64 цифры SHA-256 для HTTPS")
         form.addRow("Модель для следующих проверок", self.models)
-        form.addRow("Открытый датасет", self.dataset)
-        form.addRow("Ревизия (SHA)", self.revision)
+        source_row = QHBoxLayout()
+        source_row.addWidget(self.svc_source, 1)
+        source_row.addWidget(button("Выбрать данные…", self.choose_svc_data))
+        form.addRow("Данные LinearSVC", source_row)
+        form.addRow("SHA-256 архива LinearSVC", self.svc_digest)
+        form.addRow("Датасет сравнительных моделей", self.dataset)
+        form.addRow("Ревизия датасета (SHA)", self.revision)
         page.addLayout(form)
         self.stats = QPlainTextEdit(readOnly=True)
         page.addWidget(self.stats, 1)
         bar = QHBoxLayout()
-        self.train = button("Обучить сравнительные модели", self.start_training, True)
+        self.train_svc = button(
+            "Обучить LinearSVC", self.start_svc_training, True,
+        )
+        self.train = button(
+            "Обучить сравнительные модели", self.start_training,
+        )
         self.kill = button("Остановить обучение", self.cancel_training)
         self.kill.setEnabled(False)
+        bar.addWidget(self.train_svc)
         bar.addWidget(self.train)
         bar.addWidget(self.kill)
         bar.addStretch()
         page.addLayout(bar)
+        package_bar = QHBoxLayout()
+        self.load_svc = button("Загрузить пакет…", self.load_svc_package)
+        self.verify_svc = button("Проверить кандидата", self.validate_svc)
+        self.apply_svc = button(
+            "Применить кандидата", self.apply_svc_candidate,
+        )
+        self.rollback_svc = button(
+            "Вернуть предыдущую модель", self.restore_svc_model,
+        )
+        self.save_svc = button("Сохранить пакет…", self.save_svc_package)
+        package_bar.addWidget(self.load_svc)
+        package_bar.addWidget(self.save_svc)
+        package_bar.addWidget(self.verify_svc)
+        package_bar.addWidget(self.apply_svc)
+        package_bar.addWidget(self.rollback_svc)
+        package_bar.addStretch()
+        page.addLayout(package_bar)
+        self.svc_candidate_status = QLabel()
+        self.svc_candidate_status.setWordWrap(True)
+        page.addWidget(self.svc_candidate_status)
+        self.update_svc_actions()
         self.log = QPlainTextEdit(readOnly=True)
         self.log.setMaximumBlockCount(300)
         self.log.setPlaceholderText("Здесь появятся этапы загрузки и обучения")
@@ -409,6 +476,8 @@ class Window(QMainWindow):
         svc = self.root / "models" / SVC_DIR
         if (svc / "svc.json").is_file() and (svc / "svc.npz").is_file():
             self.models.addItem("LinearSVC · символьный TF-IDF", SVC_KEY)
+        if self.svc_package:
+            self.models.addItem("LinearSVC · локальный пакет", "svc-local")
         issue = ""
         try:
             trained = self.training_root if (self.training_root / "reports/metrics.json").is_file() else self.root
@@ -441,16 +510,22 @@ class Window(QMainWindow):
         if not name:
             self.stats.setPlainText("Для аудита выбрана только техническая проверка.")
             return
-        if name == SVC_KEY:
-            self.stats.setPlainText(
-                "Основная модель · LinearSVC и символьный TF-IDF\n"
-                "Русский и английский видимый текст, заголовок и подзаголовки.\n\n"
-                "В результатах показываются класс и знаковая оценка относительно порога. "
-                "Колонка вероятности предназначена для сравнительных моделей.\n"
-                "При недостатке видимого текста или признаков словаря указывается причина.\n\n"
-                "Обучение из этой вкладки обновляет сравнительные модели. "
-                "Воспроизведение LinearSVC описано в документации."
-            )
+        if name in (SVC_KEY, "svc-local"):
+            lines = [
+                self.models.currentText(),
+                "Русский и английский текст. В аудите показывается класс "
+                "и знаковая оценка.",
+            ]
+            stats = self.svc_stats()
+            for split, m in metrics_rows(stats):
+                part = ("Валидация" if split == "validation"
+                        else "Независимый тест")
+                lines.append(f"{part} · {svc_metric_summary(m)}")
+            if "training_and_validation_seconds" in stats:
+                seconds = stats["training_and_validation_seconds"]
+                if type(seconds) in (int, float) and 0 <= seconds <= 14400:
+                    lines.append(f"Обучение и валидация · {seconds:.2f} с")
+            self.stats.setPlainText("\n".join(lines))
             return
         m = self.metrics["models"][name]
         lines = [
@@ -475,6 +550,181 @@ class Window(QMainWindow):
         )
         self.stats.setPlainText("\n".join(lines))
 
+    def svc_stats(self):
+        if self.models.currentData() == "svc-local":
+            return self.svc_metrics
+        try:
+            reports = self.root / "reports"
+            validation = read_json(reports / "svc_control_reproduction.json")
+            test = read_json(reports / "domain_classifier_holdout.json")
+            return {
+                "validation": validation["metrics_validation"],
+                "test": test["metrics"]["all"][test["selected"]],
+            }
+        except (OSError, ValueError, KeyError):
+            return {}
+
+    def choose_svc_data(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Обучающие данные LinearSVC", "", "Корпус (*.json *.zip)",
+        )
+        if path:
+            self.svc_source.setText(path)
+            self.svc_digest.clear()
+
+    def stage_svc_package(self, source, verified=False):
+        stage = Path(tempfile.mkdtemp(dir=self.svc_workspace.name))
+        package = stage / "model"
+        stats = import_package(source, package)
+        self.svc_candidate_metrics, self.svc_candidate = stats, package
+        self.svc_candidate_meta = read_json(package / "svc.json")
+        self.svc_verified = verified
+        self.update_svc_actions()
+
+    def update_svc_actions(self):
+        idle = self.training is None
+        self.load_svc.setEnabled(idle)
+        self.save_svc.setEnabled(idle and self.svc_candidate is not None)
+        self.verify_svc.setEnabled(idle and self.svc_candidate is not None)
+        self.apply_svc.setEnabled(idle and self.svc_verified)
+        self.rollback_svc.setEnabled(idle and self.svc_previous is not None)
+        if self.svc_candidate is None:
+            self.svc_candidate_status.setText("Кандидат отсутствует.")
+            return
+        state = (
+            "Валидация пройдена" if self.svc_verified
+            else "Требуется проверка на валидации"
+        )
+        m = self.svc_candidate_metrics.get("validation")
+        if m:
+            state += f" · {svc_metric_summary(m)}"
+        meta = self.svc_candidate_meta
+        self.svc_candidate_status.setText(
+            f"{state}\nВерсия {meta['version']} · символьный TF-IDF 3–5 · "
+            f"Порог {meta['threshold']:.8f}\n"
+            f"SHA-256 модели {meta['payload_sha256']}"
+        )
+
+    def apply_svc_candidate(self):
+        if not self.svc_verified or self.training is not None:
+            return
+        confirmation = QMessageBox.question(
+            self, "Выбор рабочей модели",
+            "Применить проверенного кандидата к следующим аудитам?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if confirmation != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            model = load_model(self.svc_candidate, SVC_KEY)
+            if model.meta != self.svc_candidate_meta:
+                raise ValueError("Пакет изменился после проверки")
+            previous_name = self.models.currentData()
+            previous = (
+                previous_name,
+                self.svc_package if previous_name == "svc-local" else None,
+                self.svc_metrics if previous_name == "svc-local" else {},
+            )
+            path = save_candidate(self.svc_store, self.svc_candidate)
+            current = ("svc-local", path, self.svc_candidate_metrics)
+            write_selection(self.svc_store, current, previous)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            self.log.appendPlainText(f"Ошибка активации кандидата — {exc}")
+            self.svc_verified = False
+            self.update_svc_actions()
+            return
+        self.svc_previous = previous
+        self.select_saved_model(current)
+        self.log.appendPlainText("Кандидат выбран для следующих проверок")
+        self.update_svc_actions()
+
+    def restore_svc_model(self):
+        if self.svc_previous is None or self.training is not None:
+            return
+        try:
+            prior = self.svc_previous
+            if prior[1] is not None:
+                load_model(prior[1], SVC_KEY)
+            write_selection(self.svc_store, prior, None)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            self.log.appendPlainText(f"Ошибка восстановления модели — {exc}")
+            return
+        self.svc_previous = None
+        self.select_saved_model(prior)
+        self.update_svc_actions()
+        self.log.appendPlainText("Восстановлен предыдущий выбор модели")
+
+    def select_saved_model(self, selection):
+        name, self.svc_package, self.svc_metrics = selection
+        self.refresh_models()
+        self.models.setCurrentIndex(max(0, self.models.findData(name)))
+
+    def load_saved_selection(self):
+        try:
+            current, previous = read_selection(self.svc_store)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            self.log.appendPlainText(f"Сохранённый выбор недоступен — {exc}")
+            return
+        if current is not None:
+            self.svc_previous = previous
+            self.select_saved_model(current)
+            self.update_svc_actions()
+
+    def load_svc_package(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Загрузить пакет LinearSVC", "", "Пакет (*.zip)",
+        )
+        if path:
+            try:
+                self.stage_svc_package(Path(path))
+                self.log.appendPlainText("Пакет загружен как кандидат")
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                self.log.appendPlainText(f"Ошибка загрузки пакета — {exc}")
+
+    def save_svc_package(self):
+        if self.svc_candidate is None:
+            return
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Сохранить пакет LinearSVC", "model3.zip", "Пакет (*.zip)",
+        )
+        if path:
+            try:
+                write_package(
+                    Path(path), self.svc_candidate, self.svc_candidate_metrics,
+                )
+                self.log.appendPlainText("Пакет кандидата LinearSVC сохранён")
+            except (OSError, ValueError, KeyError) as exc:
+                self.log.appendPlainText(f"Ошибка сохранения пакета — {exc}")
+
+    def start_svc_training(self):
+        self.start_svc_job()
+
+    def validate_svc(self):
+        if self.svc_candidate is not None:
+            self.start_svc_job(self.svc_candidate)
+
+    def start_svc_job(self, candidate=None):
+        if self.training is not None:
+            return
+        source = self.svc_source.text().strip()
+        if not source:
+            self.log.setPlainText("Выберите корпус или прямую HTTPS-ссылку")
+            return
+        if "://" not in source:
+            source = str(Path(source).resolve())
+        stage = Path(tempfile.mkdtemp(dir=self.svc_workspace.name))
+        result_name = "validation.json" if candidate else "model3.zip"
+        self.svc_pending = stage / result_name
+        args = [
+            "--source", source, "--sha256", self.svc_digest.text().strip(),
+            "--output", str(self.svc_pending),
+        ]
+        if candidate:
+            args.extend(["--candidate", str(candidate)])
+            self.svc_verified = False
+        self.run_training("svc_training", "--train-svc", self.root, args)
+
     def start_training(self):
         if self.training is not None:
             return
@@ -483,11 +733,17 @@ class Window(QMainWindow):
         except ValueError as exc:
             self.log.setPlainText(str(exc))
             return
+        self.run_training(
+            "train", "--train-legacy", self.training_root,
+            ["--dataset", repo, "--revision", self.revision.text().strip()],
+        )
+
+    def run_training(self, module, flag, destination, args):
         self.train.setEnabled(False)
+        self.train_svc.setEnabled(False)
         self.kill.setEnabled(True)
         self.log.setPlainText("Подготовка корпуса…")
         self.training = QProcess(self)
-        destination = self.training_root
         destination.mkdir(parents=True, exist_ok=True)
         self.training.setWorkingDirectory(str(destination))
         env = QProcessEnvironment.systemEnvironment()
@@ -497,8 +753,10 @@ class Window(QMainWindow):
         self.training.readyReadStandardOutput.connect(self.training_output)
         self.training.finished.connect(self.training_done)
         self.training.errorOccurred.connect(self.training_error)
-        entry = ["--train-legacy"] if getattr(sys, "frozen", False) else ["-u", "-X", "utf8", "-m", "ml.train"]
-        self.training.start(sys.executable, entry + ["--dataset", repo, "--revision", self.revision.text().strip()])
+        self.update_svc_actions()
+        entry = ([flag] if getattr(sys, "frozen", False)
+                 else ["-u", "-X", "utf8", "-m", f"ml.{module}"])
+        self.training.start(sys.executable, entry + args)
 
     def training_output(self):
         data = (
@@ -521,15 +779,40 @@ class Window(QMainWindow):
             self.training_done(-1)
 
     def training_done(self, code, *_):
+        if self.training is None:
+            return
         self.training_output()
-        self.log.appendPlainText(
-            "Модели сохранены" if code == 0 else f"Процесс завершён с кодом {code}"
-        )
         self.training.deleteLater()
         self.training = None
+        pending, self.svc_pending = self.svc_pending, None
         self.train.setEnabled(True)
+        self.train_svc.setEnabled(True)
         self.kill.setEnabled(False)
-        self.refresh_models()
+        if code != 0:
+            self.log.appendPlainText(f"Процесс завершён с кодом {code}")
+        elif pending:
+            try:
+                if pending.suffix == ".zip":
+                    self.stage_svc_package(pending, verified=True)
+                    self.log.appendPlainText("Кандидат прошёл валидацию")
+                else:
+                    report = read_json(pending)
+                    self.svc_candidate_metrics = {
+                        **self.svc_candidate_metrics,
+                        "validation": report["validation"],
+                        "verification": report,
+                    }
+                    self.svc_verified = report["verified"] is True
+                    self.log.appendPlainText(
+                        "Кандидат прошёл валидацию" if self.svc_verified
+                        else "Метрики кандидата ниже релизных"
+                    )
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                self.log.appendPlainText(f"Ошибка проверки пакета — {exc}")
+        else:
+            self.log.appendPlainText("Модели сохранены")
+            self.refresh_models()
+        self.update_svc_actions()
 
     def closeEvent(self, event):
         if self.worker or self.training:
@@ -538,4 +821,5 @@ class Window(QMainWindow):
             self.statusBar().showMessage("Дождитесь остановки задач и закройте окно")
             event.ignore()
         else:
+            self.svc_workspace.cleanup()
             event.accept()

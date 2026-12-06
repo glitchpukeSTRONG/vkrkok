@@ -90,7 +90,11 @@ def main():
         for name in names:
             shutil.copyfile(ROOT / "models" / version / name, target / name)
     (assets / "reports").mkdir(exist_ok=True)
-    shutil.copyfile(ROOT / "reports/metrics.json", assets / "reports/metrics.json")
+    for name in (
+        "metrics.json", "svc_control_reproduction.json",
+        "domain_classifier_holdout.json",
+    ):
+        shutil.copyfile(ROOT / "reports" / name, assets / "reports" / name)
     command = [sys.executable, "-m", "PyInstaller", "--onedir", "--console", "--noconfirm",
                "--noupx", "--name", "EduAudit", "--paths", str(ROOT), "--distpath", str(work / "dist"),
                "--workpath", str(work / "work"), "--specpath", str(work),

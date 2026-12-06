@@ -257,16 +257,29 @@ def redirected(reply):
 
 
 class Fetcher:
-    def __init__(self, transport=get_once):
+    def __init__(self, transport=get_once, *, allowed_origins=None):
         self.transport = transport
+        self.allowed_origins = allowed_origins
         self.rules = {}
         self.next_request = {}
         self.guard = threading.Lock()
         self.locks = {}
 
+    def check_origin(self, url):
+        parts = urlsplit(url)
+        origin = f"{parts.scheme}://{parts.netloc}"
+        if (self.allowed_origins is not None
+                and origin not in self.allowed_origins):
+            raise FetchError(
+                "Адрес заблокирован",
+                "Переход за пределы разрешённого HTTPS-источника",
+                url,
+            )
+
     def robots(self, origin, deadline, stop):
         url = origin + "/robots.txt"
         for _ in range(5):
+            self.check_origin(url)
             r = self.transport(url, 512 * 1024, deadline, stop)
             if r.status in REDIRECTS:
                 url = redirected(r)
@@ -309,11 +322,15 @@ class Fetcher:
         finally:
             lock.release()
 
-    def fetch(self, value, stop):
+    def fetch(self, value, stop, *, limit=MAX_BODY, timeout=25,
+              https_only=False):
         url = canonical(value)
         seen = set()
-        deadline = time.monotonic() + 25
+        deadline = time.monotonic() + timeout
         for _ in range(5):
+            self.check_origin(url)
+            if https_only and urlsplit(url).scheme != "https":
+                raise FetchError("Адрес заблокирован", "Требуется HTTPS", url)
             if url in seen:
                 raise FetchError("Ошибка перехода", "Циклический редирект", url)
             seen.add(url)
@@ -324,7 +341,7 @@ class Fetcher:
                 raise FetchError(
                     exc.outcome, f"Проверка robots.txt: {exc}", url
                 ) from exc
-            r = self.transport(url, MAX_BODY, deadline, stop)
+            r = self.transport(url, limit, deadline, stop)
             if r.status not in REDIRECTS:
                 return r
             url = redirected(r)
