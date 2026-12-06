@@ -1,0 +1,47 @@
+{
+  "source_control_commit": "b59938f7d817f130c64265bcf6e8d33393e263be",
+  "source_count": 133,
+  "eligible_before_deduplication": 113,
+  "total": 110,
+  "class_counts": {
+    "0": 41,
+    "1": 69
+  },
+  "domain_class_counts": {
+    "bsu.ru": {
+      "0": 4
+    },
+    "git-scm.com": {
+      "1": 18,
+      "0": 4
+    },
+    "metanit.com": {
+      "1": 20,
+      "0": 1
+    },
+    "mozilla.org": {
+      "1": 16,
+      "0": 7
+    },
+    "postgrespro.ru": {
+      "1": 9,
+      "0": 20
+    },
+    "sgu.ru": {
+      "0": 2
+    },
+    "yandex.ru": {
+      "0": 3,
+      "1": 6
+    }
+  },
+  "exclusions": {
+    "uncertain": 2,
+    "duplicate_address": 1
+  },
+  "legacy_splits_checked": 6,
+  "support": "preliminary labels of normalized Russian visible text",
+  "test_sha256": "b53d8df2fb61bccf5841d7916414c7a9ad1cfc02583704254f776b3c0feb529e",
+  "source_list_sha256": "41adf74bb371d135a46ebb3e254ff3e82007c3424a6f88b375de974f29fd5141",
+  "review_sha256": "89159b4239898b7d2ad18959e53625d4d118bccdf14d2b0502205bdc7ac58172"
+}
