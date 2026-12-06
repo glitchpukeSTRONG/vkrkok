@@ -69,3 +69,5 @@ python -m ml.domain evaluate --dest data/domain-new
 Скопируйте `models/` и `reports/` вместе для автономного запуска готовых моделей. Интерфейс выбирает активный пакет по версии из `reports/metrics.json`. Интернет необходим для получения содержимого новых страниц.
 
 [Архитектура и модели](docs/architecture.md) · [Технические требования](docs/specification.md) · [Проверки](docs/testing.md) · [Исследование ссылок из университетских программ](docs/rpd_research.md) · [Источники данных и лицензии](docs/data_sources.md).
+
+[Аудит обучающего корпуса](docs/classifier_corpus_audit.md) · [Разделение по доменам](docs/domain_education_corpus.md) · [Сравнение новых классификаторов](docs/domain_classifier_experiment.md).
