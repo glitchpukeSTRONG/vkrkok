@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 from app.audit import audit_batch
 from app.export import export
 from app.fetcher import Fetcher, Reply, budget
-from app.models import ModelAdapter, current_dir
+from app.models import SVC_DIR, SVC_KEY, LinearSVCAdapter, current_dir, load_model
 from app.storage import History
 
 BODY = (
@@ -30,8 +30,14 @@ BODY = (
     * 35
     + "</main></body></html>"
 ).encode()
+BODY_EN = (
+    '<html lang="en"><title>Geology exercises</title><article><h1>Minerals</h1>'
+    + '<p>This lesson describes how minerals form. Compare the three samples and explain '
+    'how temperature affects their crystal structure. Consider the worked example before '
+    'solving the exercise.</p>' * 27 + '</article></html>'
+).encode()
 ROBOTS = b"User-agent: *\nDisallow: /blocked/\n"
-ARMS = ("rules", "model1", "model2")
+ARMS = ("rules", "model1", "model2", SVC_KEY)
 CASES = ("ok",) * 7 + ("missing", "blocked", "login")
 HOSTS = 72
 HOST_NAMES = frozenset(f"bench-{i}.example" for i in range(HOSTS))
@@ -51,6 +57,8 @@ class StandHandler(BaseHTTPRequestHandler):
             code = 404 if kind == "missing" else 200
             mime = "text/html; charset=utf-8"
             body = b"<title>Page not found</title>" if code == 404 else BODY
+            if kind == "ok-en":
+                body = BODY_EN
             if kind == "login":
                 body = b'<title>Sign in</title><h1>Sign in</h1><input type="password">'
         self.send_response(code)
@@ -135,10 +143,11 @@ def rss_reader():
 
 
 def measure(count, model, transport, dest, sample_rss):
+    cases = ("ok", "ok-en") * 3 + CASES[6:] if isinstance(model, LinearSVCAdapter) else CASES
     items = [
         (
             i + 1,
-            f"http://bench-{i % HOSTS}.example/{CASES[i % 10]}/{i}",
+            f"http://bench-{i % HOSTS}.example/{cases[i % 10]}/{i}",
             "Учебная библиотека Севера по геологии",
             "Контрольный стенд",
         )
@@ -209,7 +218,8 @@ def main():
     results = []
     with local_transport() as transport:
         for arm in args.arms:
-            model = None if arm == "rules" else ModelAdapter(package, arm)
+            model_path = Path("models") / SVC_DIR if arm == SVC_KEY else package
+            model = None if arm == "rules" else load_model(model_path, arm)
             for count in args.sizes:
                 runs = []
                 for _ in range(args.repeats):
@@ -220,7 +230,8 @@ def main():
                     for k in runs[0]
                     if k != "outcomes"
                 }
-                results.append(dict(arm=arm, addresses=count, median=metrics, measurements=runs))
+                results.append(dict(arm=arm, model_package=model_path.name if model else None,
+                                    addresses=count, median=metrics, measurements=runs))
                 print(arm, count, metrics, flush=True)
             del model
     report = dict(

@@ -92,6 +92,8 @@ def test_real_model_selection(qt, tmp_path):
     w = Window(tmp_path)
     w.root = root
     w.refresh_models()
+    assert w.models.currentData() == "svc"
+    assert "знаковая оценка" in w.stats.toPlainText()
     for name in ("model1", "model2"):
         w.models.setCurrentIndex(w.models.findData(name))
         assert w.models.currentData() == name

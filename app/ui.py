@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
 from app.audit import audit_batch, inputs, read_input
 from app.export import HEADERS, export
 from app.fetcher import Fetcher
-from app.models import ModelAdapter, current_dir, read_json
+from app.models import SVC_DIR, SVC_KEY, current_dir, load_model, read_json
 from app.storage import History
 from ml.source import REPO, REV, repository
 
@@ -71,7 +71,7 @@ class AuditWorker(QThread):
     def run(self):
         run_id = None
         try:
-            model = ModelAdapter(self.package, self.name) if self.name else None
+            model = load_model(self.package, self.name) if self.name else None
             run_id = self.history.begin(len(self.items), model)
             for result in audit_batch(self.items, Fetcher(), model, self.stop):
                 self.history.save(run_id, result)
@@ -202,10 +202,11 @@ class Results(QWidget):
 
 
 class Window(QMainWindow):
-    def __init__(self, root):
+    def __init__(self, root, state_root=None):
         super().__init__()
         self.root = Path(root)
-        self.history = History(self.root / "local" / "history.sqlite3")
+        self.state_root = Path(state_root) if state_root is not None else None
+        self.history = History((self.state_root or self.root / "local") / "history.sqlite3")
         self.worker = self.training = self.package = None
         self.setWindowTitle("EduAudit · Аудит образовательных страниц")
         self.resize(1150, 780)
@@ -227,6 +228,10 @@ class Window(QMainWindow):
         self.tabs.currentChanged.connect(self.tab_changed)
         self.refresh_models()
         self.refresh_runs()
+
+    @property
+    def training_root(self):
+        return self.state_root / "research" if self.state_root is not None else self.root
 
     def page(self, name):
         page = QWidget()
@@ -289,9 +294,9 @@ class Window(QMainWindow):
         self.start.setEnabled(False)
         self.stop.setEnabled(True)
         self.status.setText(f"Проверяются страницы · строк {len(items)}")
-        self.worker = AuditWorker(
-            self.history, items, self.package, self.models.currentData()
-        )
+        name = self.models.currentData()
+        package = self.root / "models" / SVC_DIR if name == SVC_KEY else self.package
+        self.worker = AuditWorker(self.history, items, package, name)
         self.worker.row.connect(self.add_result)
         self.worker.message.connect(self.status.setText)
         self.worker.finished.connect(self.audit_finished)
@@ -382,7 +387,7 @@ class Window(QMainWindow):
         self.stats = QPlainTextEdit(readOnly=True)
         page.addWidget(self.stats, 1)
         bar = QHBoxLayout()
-        self.train = button("Подготовить данные и обучить", self.start_training, True)
+        self.train = button("Обучить сравнительные модели", self.start_training, True)
         self.kill = button("Остановить обучение", self.cancel_training)
         self.kill.setEnabled(False)
         bar.addWidget(self.train)
@@ -400,19 +405,21 @@ class Window(QMainWindow):
         self.models.clear()
         self.models.addItem("Только доступность и текст", None)
         self.metrics = {}
+        self.package = None
+        svc = self.root / "models" / SVC_DIR
+        if (svc / "svc.json").is_file() and (svc / "svc.npz").is_file():
+            self.models.addItem("LinearSVC · символьный TF-IDF", SVC_KEY)
         issue = ""
         try:
-            self.package = current_dir(self.root / "models")
+            trained = self.training_root if (self.training_root / "reports/metrics.json").is_file() else self.root
+            self.package = current_dir(trained / "models")
             self.metrics = read_json(self.package / "metrics.json")
             for key, label in (
                 ("model1", "TF-IDF и логистическая регрессия"),
                 ("model2", "SVD, признаки текста и CatBoost"),
             ):
-                if (self.package / f"{key}.json").is_file():
+                if key in self.metrics["models"] and (self.package / f"{key}.json").is_file():
                     self.models.addItem(label, key)
-            self.models.setCurrentIndex(
-                max(0, self.models.findData(chosen or self.metrics["preferred"]))
-            )
         except FileNotFoundError:
             issue = (
                 "Обучите модели на открытом корпусе. "
@@ -420,9 +427,12 @@ class Window(QMainWindow):
             )
         except (ValueError, OSError, KeyError) as exc:
             issue = f"Ошибка чтения комплекта моделей — {exc}"
+        default = SVC_KEY if self.models.findData(SVC_KEY) >= 0 else self.metrics.get("preferred")
+        selected = self.models.findData(chosen if chosen is not None else default)
+        self.models.setCurrentIndex(max(0, selected if selected >= 0 else self.models.findData(default)))
         self.models.blockSignals(False)
         self.model_changed()
-        if issue:
+        if issue and not self.models.currentData():
             self.stats.setPlainText(issue)
 
     def model_changed(self):
@@ -430,6 +440,17 @@ class Window(QMainWindow):
         self.active_model.setText(self.models.currentText())
         if not name:
             self.stats.setPlainText("Для аудита выбрана только техническая проверка.")
+            return
+        if name == SVC_KEY:
+            self.stats.setPlainText(
+                "Основная модель · LinearSVC и символьный TF-IDF\n"
+                "Русский и английский видимый текст, заголовок и подзаголовки.\n\n"
+                "В результатах показываются класс и знаковая оценка относительно порога. "
+                "Колонка вероятности предназначена для сравнительных моделей.\n"
+                "При недостатке видимого текста или признаков словаря указывается причина.\n\n"
+                "Обучение из этой вкладки обновляет сравнительные модели. "
+                "Воспроизведение LinearSVC описано в документации."
+            )
             return
         m = self.metrics["models"][name]
         lines = [
@@ -466,7 +487,9 @@ class Window(QMainWindow):
         self.kill.setEnabled(True)
         self.log.setPlainText("Подготовка корпуса…")
         self.training = QProcess(self)
-        self.training.setWorkingDirectory(str(self.root))
+        destination = self.training_root
+        destination.mkdir(parents=True, exist_ok=True)
+        self.training.setWorkingDirectory(str(destination))
         env = QProcessEnvironment.systemEnvironment()
         env.insert("PYTHONIOENCODING", "utf-8")
         self.training.setProcessEnvironment(env)
@@ -474,20 +497,8 @@ class Window(QMainWindow):
         self.training.readyReadStandardOutput.connect(self.training_output)
         self.training.finished.connect(self.training_done)
         self.training.errorOccurred.connect(self.training_error)
-        self.training.start(
-            sys.executable,
-            [
-                "-u",
-                "-X",
-                "utf8",
-                "-m",
-                "ml.train",
-                "--dataset",
-                repo,
-                "--revision",
-                self.revision.text().strip(),
-            ],
-        )
+        entry = ["--train-legacy"] if getattr(sys, "frozen", False) else ["-u", "-X", "utf8", "-m", "ml.train"]
+        self.training.start(sys.executable, entry + ["--dataset", repo, "--revision", self.revision.text().strip()])
 
     def training_output(self):
         data = (

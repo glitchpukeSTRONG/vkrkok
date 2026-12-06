@@ -2,13 +2,11 @@
 
 import argparse
 from collections import Counter
-from dataclasses import dataclass
 from pathlib import Path
 from threading import Event
 
 import numpy as np
 from scipy.special import expit
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, log_loss
 from threadpoolctl import threadpool_limits
@@ -16,8 +14,9 @@ from threadpoolctl import threadpool_limits
 from app.audit import inspect_page
 from app.features import features, normalize
 from app.fetcher import Reply
+from app.models import LinearSVCAdapter
 from ml.domain_trial import (
-    SEED, content, create_transforms, load, paired_clusters, targets, texts, write,
+    SEED, content, load, paired_clusters, targets, write,
 )
 from ml.education_experiment import digest, score
 from ml.svc_release import CONTROL
@@ -44,38 +43,11 @@ SERVICE_HTML = {
 }
 
 
-@dataclass(frozen=True)
-class Candidate:
-    estimator: TfidfVectorizer
-    weights: np.ndarray
-    intercept: float
-    threshold: float
-
-    def margins(self, rows):
-        return np.asarray(self.estimator.transform(texts(rows)) @ self.weights) + self.intercept
-
-
 def load_candidate(root):
-    metadata = load(root / "svc.json")
-    payload = root / "svc.npz"
-    if (metadata["format"] != 1 or metadata["control_commit"] != CONTROL
-            or metadata["score_type"] != "decision_function"
-            or digest(payload) != metadata["payload_sha256"]):
+    adapter = LinearSVCAdapter(root)
+    if adapter.meta["control_commit"] != CONTROL:
         raise ValueError("Пакет не соответствует контрольной модели")
-    vocab = metadata["vocabulary"]
-    n = len(vocab)
-    if not 0 < n <= 32000 or set(vocab.values()) != set(range(n)):
-        raise ValueError("Некорректный словарь кандидата")
-    with np.load(payload, allow_pickle=False) as arrays:
-        idf, weights = arrays["idf"], arrays["weights"]
-    intercept, threshold = metadata["intercept"], metadata["threshold"]
-    if (idf.shape != (n,) or weights.shape != (n,) or idf.dtype != np.float32
-            or not np.isfinite(idf).all() or not np.isfinite(weights).all()
-            or not np.isfinite([intercept, threshold]).all() or np.any(idf < 1)):
-        raise ValueError("Некорректные числовые артефакты кандидата")
-    transformer = create_transforms()["char"].set_params(vocabulary=vocab)
-    transformer.idf_ = idf
-    return Candidate(transformer, weights, intercept, threshold)
+    return adapter
 
 
 def shard(root, split, manifest):

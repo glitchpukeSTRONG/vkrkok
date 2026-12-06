@@ -1,0 +1,9 @@
+{
+  "version": "6ef2d88-linear-svc",
+  "control_commit": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+  "training_manifest_sha256": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+  "files": {
+    "svc.json": "54d3b96b96718db167becd53af80010031f101942ca2be2dcd898441e8f89c42",
+    "svc.npz": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58"
+  }
+}

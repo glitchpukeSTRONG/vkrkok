@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 from app.features import features, normalize, sufficient
 from app.fetcher import FetchError, canonical
+from app.models import LinearSVCAdapter
 from app.purpose import INSUFFICIENT, MATCH, Evidence, assess_purpose, obstruction
 
 
@@ -194,6 +195,32 @@ def extract(reply):
     return page.title, page.text, page.dynamic
 
 
+def assess_value(res, page, model, stop):
+    res.access, res.outcome = "Доступен", "Текст извлечён"
+    values = features(page.text)
+    is_svc = isinstance(model, LinearSVCAdapter)
+    if values[0] < 100 or values[1] < 15:
+        res.value_reason = "В видимом тексте менее 100 символов или 15 слов."
+    elif not is_svc and not sufficient(values):
+        res.value_reason = "Доля кириллицы ниже 30% для выбранного режима."
+    elif model is None:
+        res.decision = "Модель не выбрана"
+    elif stop.is_set():
+        res.outcome = "Остановлено"
+    elif is_svc:
+        margin = model.page_margin(page)
+        if margin is None:
+            res.value_reason = "В тексте и заголовках нет признаков из словаря модели."
+            return
+        res.decision = ("Выше порога модели" if margin >= model.threshold else "Ниже порога модели")
+        res.value_reason = f"Знаковая оценка LinearSVC {margin:.6f}. Порог {model.threshold:.6f}."
+        res.outcome = "Оценено"
+    else:
+        res.probability, decision = model.predict(page.text)
+        res.decision = EDUCATIONAL_LABELS.get(decision, decision)
+        res.outcome = "Оценено"
+
+
 def inspect_page(line, value, fetcher, model, stop):
     start = perf_counter()
     res = Result(
@@ -220,21 +247,8 @@ def inspect_page(line, value, fetcher, model, stop):
                     "Возможна динамическая страница" if page.dynamic else "Недостаточно текста"
                 )
                 res.error = "В статическом ответе нет видимого текста ресурса."
-            elif not sufficient(values := features(page.text)):
-                res.access, res.outcome = "Доступен", "Текст извлечён"
-                res.value_reason = (
-                    "Менее 100 символов или 15 слов." if values[0] < 100 or values[1] < 15
-                    else "Доля кириллицы ниже 30%."
-                )
-            elif model is None:
-                res.access, res.outcome, res.decision = "Доступен", "Текст извлечён", "Модель не выбрана"
-            elif stop.is_set():
-                res.access, res.outcome = "Доступен", "Остановлено"
             else:
-                res.access, res.outcome = "Доступен", "Текст извлечён"
-                res.probability, decision = model.predict(page.text)
-                res.decision = EDUCATIONAL_LABELS.get(decision, decision)
-                res.outcome = "Оценено"
+                assess_value(res, page, model, stop)
     except FetchError as exc:
         res.outcome, res.error = exc.outcome, str(exc)
         res.final, res.http = exc.url or res.final, exc.status

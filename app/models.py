@@ -17,6 +17,8 @@ from app.features import normalize, numeric_matrix
 
 AUTHOR_NAME = "Кустарев Георгий Андреевич"
 THESIS_TITLE = "Интеллектуальный анализ и классификация веб-сайтов"
+SVC_DIR = "linear-svc"
+SVC_KEY = "svc"
 
 
 def read_json(path):
@@ -32,6 +34,64 @@ def vectorizer(vocabulary=None):
         dtype=np.float32,
         vocabulary=vocabulary,
     )
+
+
+def svc_vectorizer(vocabulary=None):
+    return TfidfVectorizer(
+        analyzer="char_wb", ngram_range=(3, 5), max_features=32000, min_df=2,
+        sublinear_tf=True, dtype=np.float32, vocabulary=vocabulary,
+    )
+
+
+def svc_input(title, headings, text):
+    return f"{title}\n{headings}\n{text}"
+
+
+class LinearSVCAdapter:
+    name = SVC_KEY
+
+    def __init__(self, path):
+        meta = path / "svc.json"
+        manifest_path = path / "manifest.json"
+        if manifest_path.is_file():
+            manifest = read_json(manifest_path)
+            if hashlib.sha256(meta.read_bytes()).hexdigest() != manifest["files"][meta.name]:
+                raise ValueError("Нарушена целостность метаданных LinearSVC")
+        self.meta = read_json(meta)
+        self.version = self.meta["version"]
+        self.threshold = self.meta["threshold"]
+        self.intercept = self.meta["intercept"]
+        payload = path / "svc.npz"
+        if (self.meta["format"] != 1 or self.meta["score_type"] != "decision_function"
+                or hashlib.sha256(payload.read_bytes()).hexdigest() != self.meta["payload_sha256"]):
+            raise ValueError("Нарушена целостность пакета LinearSVC")
+        vocabulary = self.meta["vocabulary"]
+        count = len(vocabulary)
+        if not 0 < count <= 32000 or set(vocabulary.values()) != set(range(count)):
+            raise ValueError("Некорректный словарь LinearSVC")
+        with np.load(payload, allow_pickle=False) as arrays:
+            idf, self.weights = arrays["idf"], arrays["weights"]
+        if (idf.shape != (count,) or self.weights.shape != (count,) or idf.dtype != np.float32
+                or not np.isfinite(idf).all() or not np.isfinite(self.weights).all()
+                or not np.isfinite([self.intercept, self.threshold]).all() or np.any(idf < 1)):
+            raise ValueError("Некорректные числовые артефакты LinearSVC")
+        self.vec = svc_vectorizer(vocabulary)
+        self.vec.idf_ = idf
+        self.vec.transform([""])
+
+    def margins(self, rows):
+        strings = [svc_input(row["title"], row["headings"], row["text"]) for row in rows]
+        return self.vec.transform(strings) @ self.weights + self.intercept
+
+    def page_margin(self, page):
+        matrix = self.vec.transform([svc_input(page.title, page.headings, page.text)])
+        if matrix.nnz == 0:
+            return None
+        return float((matrix @ self.weights)[0] + self.intercept)
+
+
+def load_model(path, name):
+    return LinearSVCAdapter(path) if name == SVC_KEY else ModelAdapter(path, name)
 
 
 class ModelAdapter:

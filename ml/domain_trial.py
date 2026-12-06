@@ -21,7 +21,7 @@ from sklearn.svm import LinearSVC
 from threadpoolctl import threadpool_limits
 
 from app.features import features, sufficient
-from app.models import ModelAdapter, current_dir
+from app.models import ModelAdapter, current_dir, svc_input, svc_vectorizer
 from ml.education_experiment import MARKERS, digest, score
 
 SEED = 42
@@ -62,7 +62,7 @@ def content(rows):
 
 
 def texts(rows):
-    return [f"{row['title']}\n{row['headings']}\n{row['text']}" for row in rows]
+    return [svc_input(row["title"], row["headings"], row["text"]) for row in rows]
 
 
 def create_transforms():
@@ -72,14 +72,7 @@ def create_transforms():
     return {
         "word": TfidfVectorizer(**word),
         "technical_word": TfidfVectorizer(**word, token_pattern=TECH),
-        "char": TfidfVectorizer(
-            analyzer="char_wb",
-            ngram_range=(3, 5),
-            max_features=32000,
-            min_df=2,
-            sublinear_tf=True,
-            dtype=np.float32,
-        ),
+        "char": svc_vectorizer(),
     }
 
 
