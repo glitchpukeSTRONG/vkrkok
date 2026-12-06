@@ -3,3 +3,4 @@ models/**/*.json text eol=lf
 models/**/*.npz -text
 models/**/*.cbm -text
 reports/*.json text eol=lf
+ml/svc_colab.py text eol=lf

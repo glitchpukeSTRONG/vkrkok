@@ -1,0 +1,235 @@
+{
+  "automatic_vocabulary_run": {
+    "result_type": "diagnostic comparison after the strict reproduction check rejected the Colab result",
+    "checkout_commit": "e2098b664983daf3b2137bd4175c35ad00200871",
+    "model_control_commit": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+    "seed": 42,
+    "input_manifest_sha256": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+    "input_sha256": {
+      "split_manifest.json": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+      "train.json": "bc1dea195c4ea340e2b3d68aa483a9105b4678fa12e56de269b6d3377166dbb6",
+      "validation.json": "01640ca2b671b24ee7a7796f86ddde4f065498f6a84234686dc7b7b6edebf95a"
+    },
+    "train_rows": 413,
+    "validation_rows": 106,
+    "runtime": {
+      "colab": true,
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.16",
+      "cpu": "x86_64",
+      "logical_cpus": 2,
+      "backend": "CPU",
+      "gpu_used_by_algorithm": false,
+      "nvidia_inventory": [
+        "Tesla T4, 580.82.07"
+      ],
+      "versions": {
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "numpy": "2.5.5",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "training_and_validation_seconds": 3.3557882329999984,
+    "threshold_raw_margin": 0.03167230872532781,
+    "reference_threshold_raw_margin": 0.030661304075191506,
+    "control_gate": {
+      "threshold_delta": 0.001011008725327809,
+      "threshold_tolerance": 5e-06,
+      "macro_f1_target": 1.0,
+      "budget_seconds": 14400,
+      "passed": false
+    },
+    "validation_at_colab_threshold": {
+      "n": 106,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall": 1.0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "tp": 56
+    },
+    "validation_at_published_threshold": {
+      "n": 106,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall": 1.0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "tp": 56
+    },
+    "validation_of_published_model_in_colab": {
+      "n": 106,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall": 1.0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "tp": 56
+    },
+    "changes_in_validation_predictions": 0,
+    "validation_margin_max_absolute_delta": 0.00546268133391048,
+    "vocabulary_matches_published": false,
+    "idf_max_absolute_delta": null,
+    "weights_max_absolute_delta": null,
+    "release_artifact_sha256": {
+      "svc.npz": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58",
+      "svc.json": "54d3b96b96718db167becd53af80010031f101942ca2be2dcd898441e8f89c42"
+    },
+    "repeat": {
+      "elapsed_seconds": 4.5395073260000345,
+      "threshold": 0.03167230872532781,
+      "metrics": {
+        "n": 106,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 0,
+        "tp": 56
+      },
+      "identical_margins": true,
+      "identical_coefficients": true
+    }
+  },
+  "feature_frequency_check": {
+    "result_type": "vocabulary selection and fixed-vocabulary diagnostic",
+    "device": [
+      "Tesla T4, 580.82.07"
+    ],
+    "control_commit": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+    "input_manifest_sha256": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+    "colab_vocabulary_size": 32000,
+    "published_vocabulary_size": 32000,
+    "shared_tokens": 31642,
+    "colab_only_tokens": 358,
+    "published_only_tokens": 358,
+    "train_frequency_colab_only": [
+      13
+    ],
+    "train_frequency_published_only": [
+      13
+    ],
+    "colab_cutoff_frequency": 13,
+    "published_cutoff_frequency": 13,
+    "eligible_tokens_at_colab_cutoff_frequency": 1464,
+    "total_eligible_tokens": 91443,
+    "fixed_published_vocabulary_run": {
+      "training_and_validation_seconds": 3.72524927500001,
+      "threshold": 0.030661304075191506,
+      "reference_threshold": 0.030661304075191506,
+      "absolute_threshold_delta": 0.0,
+      "metrics_at_selected_threshold": {
+        "n": 106,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 0,
+        "tp": 56
+      },
+      "metrics_at_published_threshold": {
+        "n": 106,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 0,
+        "tp": 56
+      },
+      "idf_max_absolute_delta": 0.0,
+      "coefficients_max_absolute_delta": 0.0,
+      "validation_margin_max_absolute_delta": 0.0,
+      "identical_coefficients": true
+    },
+    "diagnostic_elapsed_seconds": 8.992971736000072
+  },
+  "fixed_release_vocabulary_run": {
+    "result_type": "Colab reproduction using the already published vocabulary",
+    "device": [
+      "Tesla T4, 580.82.07"
+    ],
+    "backend": "CPU",
+    "gpu_used_by_algorithm": false,
+    "control_commit": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+    "training_manifest_sha256": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+    "train_rows": 413,
+    "validation_rows": 106,
+    "training_and_validation_seconds": 3.904165679000016,
+    "threshold": 0.030661304075191506,
+    "validation_metrics": {
+      "n": 106,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "recall": 1.0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "tp": 56
+    },
+    "intercept_identical": true,
+    "idf_identical": true,
+    "coefficients_identical": true,
+    "validation_margins_identical": true,
+    "artifacts": {
+      "svc.npz": {
+        "published_sha256": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58",
+        "colab_sha256": "66ed8dad3f002b9107fcb4d8cf7d11bcd7384cc9850ac935628e9733aa81aca8",
+        "identical": false
+      },
+      "svc.json": {
+        "published_sha256": "54d3b96b96718db167becd53af80010031f101942ca2be2dcd898441e8f89c42",
+        "colab_sha256": "da4e8fca8279fa906155cedf64468d0e11b0a4f53237605889cdbfb424bba3c7",
+        "identical": false
+      }
+    }
+  },
+  "independent_artifact_verification": {
+    "raw_npy_members": {
+      "idf.npy": {
+        "colab_sha256": "8355219b5e17c23402cf05e30d5013ed3818f30c73067aedcb9fa006a4c4c0a1",
+        "published_sha256": "8355219b5e17c23402cf05e30d5013ed3818f30c73067aedcb9fa006a4c4c0a1",
+        "colab_deflated_bytes": 38514,
+        "published_deflated_bytes": 38514,
+        "raw_identical": true
+      },
+      "weights.npy": {
+        "colab_sha256": "a57a89116d20632c033cf71ff0dd068df2111f934231699b600b6fdd405737b4",
+        "published_sha256": "a57a89116d20632c033cf71ff0dd068df2111f934231699b600b6fdd405737b4",
+        "colab_deflated_bytes": 209436,
+        "published_deflated_bytes": 209436,
+        "raw_identical": true
+      }
+    },
+    "json_fields_that_differ": [
+      "payload_sha256"
+    ],
+    "cloud_download_sha256": "acb0cde23e5c94146917f907d6255dd6280638a7447e88554fa1b0ef76901c07",
+    "npz_packaging": {
+      "verified_byte_differences": 2,
+      "zero_based_offsets": [
+        248073,
+        248126
+      ],
+      "zip_field": "create_system in central-directory entries",
+      "colab_linux_value": 3,
+      "published_windows_value": 0,
+      "normalized_sha256_matches_release": true,
+      "normalized_sha256": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58"
+    }
+  },
+  "scope": "Контрольное обучение и валидация в Google Colab. Независимые выборки не использовались."
+}
