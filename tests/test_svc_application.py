@@ -1,5 +1,7 @@
 import csv
 import shutil
+import subprocess
+import sys
 from dataclasses import asdict
 from pathlib import Path
 from threading import Event
@@ -83,3 +85,9 @@ def test_svc_metadata_integrity(tmp_path):
         handle.write(b"\n")
     with pytest.raises(ValueError, match="целостность метаданных"):
         LinearSVCAdapter(tmp_path)
+
+
+def test_training_entrypoint_matches_frozen_command():
+    run = subprocess.run([sys.executable, "main.py", "--train-legacy", "--help"],
+                         cwd=ROOT, capture_output=True, timeout=30, check=True)
+    assert b"--dataset" in run.stdout and b"--cat-device" in run.stdout

@@ -1,0 +1,251 @@
+{
+  "source_base_commit": "e2098b664983daf3b2137bd4175c35ad00200871",
+  "source_overrides_sha256": {
+    "ml/train.py": "2405141b3bfd125eaa040839b23896d5d83e989ab72a1a22cbaad26a329ba1f8",
+    "tests/test_svc_application.py": "6149b5e46be02bcd861fd0fc0122eb3a206a51b2a68090c96749e2d233fc1c6a"
+  },
+  "project_files": 108,
+  "requirements_sha256": "8605e967bc1186d30e55fbcf804834c5f7475134bd2c49a44b674b032b562670",
+  "requirements_verified": 48,
+  "qt_platform": "offscreen",
+  "pip_check": "No broken requirements found.",
+  "runtime": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "architecture": "64bit",
+    "qt": "6.12.1",
+    "clean_environment": true,
+    "versions": {
+      "anyio": "4.16.0",
+      "beautifulsoup4": "4.15.0",
+      "catboost": "1.2.10",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "et_xmlfile": "2.0.0",
+      "fonttools": "4.69.1",
+      "graphviz": "0.21",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "idna": "3.21",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "narwhals": "2.30.0",
+      "numpy": "2.5.5",
+      "openpyxl": "3.1.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "plotly": "7.2.0",
+      "pluggy": "1.7.0",
+      "Protego": "0.7.0",
+      "pyarrow": "26.0.1",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "PySide6": "6.12.1",
+      "PySide6_Addons": "6.12.1",
+      "PySide6_Essentials": "6.12.1",
+      "PySide6_Pdf": "6.12.1.140",
+      "PySide6_WebEngine": "6.12.1.140",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "requests": "2.34.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "shiboken6": "6.12.1",
+      "six": "1.17.0",
+      "soupsieve": "4.1.4",
+      "threadpoolctl": "3.8.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "models": [
+      {
+        "package": "39b4a320674c4d86a09c785ac0293e9e",
+        "active": true,
+        "model": "model1",
+        "probability": 0.04480215907096863,
+        "decision": "Кандидат на пересмотр"
+      },
+      {
+        "package": "39b4a320674c4d86a09c785ac0293e9e",
+        "active": true,
+        "model": "model2",
+        "probability": 0.2140428173397544,
+        "decision": "Ручная проверка"
+      },
+      {
+        "package": "ee02921c391246969b07bfe03423987c",
+        "active": false,
+        "model": "model1",
+        "probability": 0.041186507791280746,
+        "decision": "Кандидат на пересмотр"
+      },
+      {
+        "package": "ee02921c391246969b07bfe03423987c",
+        "active": false,
+        "model": "model2",
+        "probability": 0.06240013172720644,
+        "decision": "Кандидат на пересмотр"
+      }
+    ]
+  },
+  "main_py_started": true,
+  "database_created": true,
+  "sqlite_user_version": 2,
+  "pytest": "93 passed in 9.66s",
+  "tests_passed": 93,
+  "windows_distribution": {
+    "archive": "EduAudit-1.0.0-windows-x64.zip",
+    "archive_bytes": 267440084,
+    "sha256": "6d26384b95d09f51c41f244a2093b56757b62a18b2d3b03a7125dff246721978",
+    "executable_sha256": "bc55afe4d811b31085effc16281235abd114bc45648d374ae574eb26a86b0e5d",
+    "python": "3.12.16",
+    "tools": {
+      "PyInstaller": "6.22.3",
+      "pyinstaller-hooks-contrib": "2026.10",
+      "altgraph": "0.17.5",
+      "pefile": "2024.8.26",
+      "pywin32-ctypes": "0.2.3",
+      "setuptools": "84.2.1"
+    },
+    "smoke": {
+      "extracted_from_zip": true,
+      "checked_manifest_files": 2435,
+      "native_window_visible": true,
+      "isolated_user_profile": true,
+      "sqlite_user_version": 2,
+      "training_child_help_exit": 0
+    }
+  },
+  "primary_benchmark": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpus": 12,
+    "repeats": 1,
+    "hosts": 72,
+    "http_body_bytes": 9912,
+    "server_delay_s": 0.025,
+    "rss_sampling_s": 0.025,
+    "results": [
+      {
+        "arm": "svc",
+        "addresses": 100,
+        "median": {
+          "audit_s": 1.168,
+          "sqlite_s": 0.5714,
+          "read_xlsx_s": 0.0499,
+          "total_s": 1.7892,
+          "audit_urls_s": 85.6184,
+          "rss_before_mib": 167.707,
+          "rss_peak_mib": 170.4297,
+          "rss_increase_mib": 2.7227
+        },
+        "measurements": [
+          {
+            "audit_s": 1.1679736000078265,
+            "sqlite_s": 0.5713611999963177,
+            "read_xlsx_s": 0.049876699995365925,
+            "total_s": 1.7892114999995101,
+            "audit_urls_s": 85.61837356540414,
+            "rss_before_mib": 167.70703125,
+            "rss_peak_mib": 170.4296875,
+            "rss_increase_mib": 2.72265625,
+            "outcomes": {
+              "Оценено": 70,
+              "Ошибка HTTP": 10,
+              "Ограничение robots.txt": 10,
+              "Требуется вход": 10
+            }
+          }
+        ]
+      },
+      {
+        "arm": "svc",
+        "addresses": 500,
+        "median": {
+          "audit_s": 5.9569,
+          "sqlite_s": 2.7104,
+          "read_xlsx_s": 0.1934,
+          "total_s": 8.8608,
+          "audit_urls_s": 83.9356,
+          "rss_before_mib": 170.418,
+          "rss_peak_mib": 173.5859,
+          "rss_increase_mib": 3.168
+        },
+        "measurements": [
+          {
+            "audit_s": 5.956949100000202,
+            "sqlite_s": 2.710384999998496,
+            "read_xlsx_s": 0.19344099999580067,
+            "total_s": 8.860775099994498,
+            "audit_urls_s": 83.93558373698092,
+            "rss_before_mib": 170.41796875,
+            "rss_peak_mib": 173.5859375,
+            "rss_increase_mib": 3.16796875,
+            "outcomes": {
+              "Оценено": 350,
+              "Ошибка HTTP": 50,
+              "Ограничение robots.txt": 50,
+              "Требуется вход": 50
+            }
+          }
+        ]
+      },
+      {
+        "arm": "svc",
+        "addresses": 1000,
+        "median": {
+          "audit_s": 11.6137,
+          "sqlite_s": 5.3871,
+          "read_xlsx_s": 0.3476,
+          "total_s": 17.3483,
+          "audit_urls_s": 86.1054,
+          "rss_before_mib": 173.5703,
+          "rss_peak_mib": 179.418,
+          "rss_increase_mib": 5.8477
+        },
+        "measurements": [
+          {
+            "audit_s": 11.613677500004997,
+            "sqlite_s": 5.387073499994585,
+            "read_xlsx_s": 0.347597300002235,
+            "total_s": 17.348348300001817,
+            "audit_urls_s": 86.10537015510977,
+            "rss_before_mib": 173.5703125,
+            "rss_peak_mib": 179.41796875,
+            "rss_increase_mib": 5.84765625,
+            "outcomes": {
+              "Оценено": 700,
+              "Ошибка HTTP": 100,
+              "Ограничение robots.txt": 100,
+              "Требуется вход": 100
+            }
+          }
+        ]
+      }
+    ],
+    "primary_model_package": "linear-svc"
+  },
+  "primary_model_manifest": {
+    "version": "6ef2d88-linear-svc",
+    "control_commit": "6ef2d88c49c088ab658a88e6c89e50564e836313",
+    "training_manifest_sha256": "d34370a41730e8120353315fe4da7239e96d3738449de63c661ad72bb3c6e6a5",
+    "files": {
+      "svc.json": "54d3b96b96718db167becd53af80010031f101942ca2be2dcd898441e8f89c42",
+      "svc.npz": "eba3674d0aa1951d8cd9c9af5aa25ee5688698aadb008a5a5b14e72cafc4ab58"
+    }
+  },
+  "model_metadata_line_endings": "LF, verified in clean Windows archive",
+  "notebook_cpu_reproduction": {
+    "sha256_matches_bundled_npz": true,
+    "colab_t4_execution": "deferred"
+  }
+}

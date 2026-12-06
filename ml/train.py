@@ -304,7 +304,7 @@ def run(
     return metrics
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="Сравнить две модели EduAudit")
     parser.add_argument("--dataset", default=REPO)
     parser.add_argument("--revision", default=REV)
@@ -314,3 +314,7 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     run(args.dataset, args.revision, cat_device=args.cat_device, protocol=args.protocol)
+
+
+if __name__ == "__main__":
+    main()

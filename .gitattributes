@@ -1,0 +1,5 @@
+# Keep checksum-verified model metadata and research manifests byte-stable on Windows.
+models/**/*.json text eol=lf
+models/**/*.npz -text
+models/**/*.cbm -text
+reports/*.json text eol=lf
