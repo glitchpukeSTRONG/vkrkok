@@ -1,11 +1,10 @@
 {
-  "source_base_commit": "248a417caa4951536bef190bc3609fba14c0aa22",
+  "source_base_commit": "04933271cb5d19fdc09ebc0e4bcec092090274f5",
   "source_overrides_sha256": {
-    "app/audit.py": "49e7fe25d8d0d7327c3a03b89be3122a49f35b70e8b60b628e50e8e6f9dacc1c",
-    "app/purpose.py": "ae3ac595b600eb15a13a15029c139fccfd7487526405db311a2920cb5a1c97de",
-    "tests/test_purpose.py": "cbf11c65400499a0d7d5b2843369c6be46b6e987a410264ade5a0937115df421"
+    "ml/audit_benchmark.py": "07cea256cbf2ef1e53c4027b522cdda9d2d7a47bd44778e91986ec0175bdc7a6",
+    "ml/education_experiment.py": "0065b39717190d828a19312f7c2b7dc80287ea13e0617a7052ad39a8a0fbd183"
   },
-  "project_files": 66,
+  "project_files": 69,
   "requirements_sha256": "8605e967bc1186d30e55fbcf804834c5f7475134bd2c49a44b674b032b562670",
   "requirements_verified": 48,
   "qt_platform": "offscreen",
@@ -100,6 +99,10 @@
   "main_py_started": true,
   "database_created": true,
   "sqlite_user_version": 2,
-  "pytest": "75 passed in 6.58s",
-  "tests_passed": 75
+  "pytest": "75 passed in 6.61s",
+  "tests_passed": 75,
+  "research_commands": {
+    "benchmark_ten_addresses_all_three_arms": true,
+    "frozen_education_metrics_reproduced": true
+  }
 }

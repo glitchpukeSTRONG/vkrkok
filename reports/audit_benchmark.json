@@ -1,0 +1,590 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+  "logical_cpus": 12,
+  "active_model_package": "39b4a320674c4d86a09c785ac0293e9e",
+  "repeats": 3,
+  "hosts": 72,
+  "http_body_bytes": 9912,
+  "server_delay_s": 0.025,
+  "rss_sampling_s": 0.025,
+  "results": [
+    {
+      "arm": "rules",
+      "addresses": 100,
+      "median": {
+        "audit_s": 0.9493,
+        "sqlite_s": 0.5676,
+        "read_xlsx_s": 0.0532,
+        "total_s": 1.5621,
+        "audit_urls_s": 105.3455,
+        "rss_before_mib": 163.8438,
+        "rss_peak_mib": 164.4336,
+        "rss_increase_mib": 0.5898
+      },
+      "measurements": [
+        {
+          "audit_s": 1.0259671000021626,
+          "sqlite_s": 0.5675809999956982,
+          "read_xlsx_s": 0.057161100005032495,
+          "total_s": 1.6507092000028933,
+          "audit_urls_s": 97.46901240769729,
+          "rss_before_mib": 160.08984375,
+          "rss_peak_mib": 163.859375,
+          "rss_increase_mib": 3.76953125,
+          "outcomes": {
+            "Текст извлечён": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        },
+        {
+          "audit_s": 0.9492574000032619,
+          "sqlite_s": 0.5683852000001934,
+          "read_xlsx_s": 0.044425300002330914,
+          "total_s": 1.5620679000057862,
+          "audit_urls_s": 105.34550481213671,
+          "rss_before_mib": 163.84375,
+          "rss_peak_mib": 164.43359375,
+          "rss_increase_mib": 0.58984375,
+          "outcomes": {
+            "Текст извлечён": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        },
+        {
+          "audit_s": 0.90299860000232,
+          "sqlite_s": 0.5609826999934739,
+          "read_xlsx_s": 0.05324550000659656,
+          "total_s": 1.5172268000023905,
+          "audit_urls_s": 110.74214290004777,
+          "rss_before_mib": 164.37109375,
+          "rss_peak_mib": 164.82421875,
+          "rss_increase_mib": 0.453125,
+          "outcomes": {
+            "Текст извлечён": 70,
+            "Ограничение robots.txt": 10,
+            "Ошибка HTTP": 10,
+            "Требуется вход": 10
+          }
+        }
+      ]
+    },
+    {
+      "arm": "rules",
+      "addresses": 500,
+      "median": {
+        "audit_s": 4.4364,
+        "sqlite_s": 2.7673,
+        "read_xlsx_s": 0.1685,
+        "total_s": 7.3524,
+        "audit_urls_s": 112.7047,
+        "rss_before_mib": 168.5352,
+        "rss_peak_mib": 170.0469,
+        "rss_increase_mib": 1.5117
+      },
+      "measurements": [
+        {
+          "audit_s": 4.436372700001812,
+          "sqlite_s": 2.760041200002888,
+          "read_xlsx_s": 0.15596799999912037,
+          "total_s": 7.35238190000382,
+          "audit_urls_s": 112.7046877733685,
+          "rss_before_mib": 164.625,
+          "rss_peak_mib": 168.5546875,
+          "rss_increase_mib": 3.9296875,
+          "outcomes": {
+            "Текст извлечён": 350,
+            "Ограничение robots.txt": 50,
+            "Ошибка HTTP": 50,
+            "Требуется вход": 50
+          }
+        },
+        {
+          "audit_s": 4.334031300000788,
+          "sqlite_s": 2.8020710999990115,
+          "read_xlsx_s": 0.18670440000278177,
+          "total_s": 7.322806800002581,
+          "audit_urls_s": 115.36603346632708,
+          "rss_before_mib": 168.53515625,
+          "rss_peak_mib": 170.046875,
+          "rss_increase_mib": 1.51171875,
+          "outcomes": {
+            "Текст извлечён": 350,
+            "Ошибка HTTP": 50,
+            "Ограничение robots.txt": 50,
+            "Требуется вход": 50
+          }
+        },
+        {
+          "audit_s": 4.917885599999863,
+          "sqlite_s": 2.7672509999974864,
+          "read_xlsx_s": 0.16851300000416813,
+          "total_s": 7.853649600001518,
+          "audit_urls_s": 101.66970943773354,
+          "rss_before_mib": 170.02734375,
+          "rss_peak_mib": 171.19140625,
+          "rss_increase_mib": 1.1640625,
+          "outcomes": {
+            "Текст извлечён": 350,
+            "Ограничение robots.txt": 50,
+            "Ошибка HTTP": 50,
+            "Требуется вход": 50
+          }
+        }
+      ]
+    },
+    {
+      "arm": "rules",
+      "addresses": 1000,
+      "median": {
+        "audit_s": 9.0445,
+        "sqlite_s": 9.3447,
+        "read_xlsx_s": 0.3313,
+        "total_s": 21.0734,
+        "audit_urls_s": 110.5638,
+        "rss_before_mib": 170.7656,
+        "rss_peak_mib": 175.5195,
+        "rss_increase_mib": 4.7539
+      },
+      "measurements": [
+        {
+          "audit_s": 8.829209100003936,
+          "sqlite_s": 9.3446557999996,
+          "read_xlsx_s": 3.023092800001905,
+          "total_s": 21.19695770000544,
+          "audit_urls_s": 113.26042782241437,
+          "rss_before_mib": 171.171875,
+          "rss_peak_mib": 173.6484375,
+          "rss_increase_mib": 2.4765625,
+          "outcomes": {
+            "Текст извлечён": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        },
+        {
+          "audit_s": 9.937000300000363,
+          "sqlite_s": 10.805045099994459,
+          "read_xlsx_s": 0.3313304000039352,
+          "total_s": 21.073375799998757,
+          "audit_urls_s": 100.63399112506451,
+          "rss_before_mib": 169.34375,
+          "rss_peak_mib": 175.7578125,
+          "rss_increase_mib": 6.4140625,
+          "outcomes": {
+            "Текст извлечён": 700,
+            "Ограничение robots.txt": 100,
+            "Ошибка HTTP": 100,
+            "Требуется вход": 100
+          }
+        },
+        {
+          "audit_s": 9.044549600002938,
+          "sqlite_s": 5.517352100003336,
+          "read_xlsx_s": 0.32100469999568304,
+          "total_s": 14.882906400001957,
+          "audit_urls_s": 110.56382509082323,
+          "rss_before_mib": 170.765625,
+          "rss_peak_mib": 175.51953125,
+          "rss_increase_mib": 4.75390625,
+          "outcomes": {
+            "Текст извлечён": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        }
+      ]
+    },
+    {
+      "arm": "model1",
+      "addresses": 100,
+      "median": {
+        "audit_s": 1.1314,
+        "sqlite_s": 0.5705,
+        "read_xlsx_s": 0.0449,
+        "total_s": 1.7468,
+        "audit_urls_s": 88.3876,
+        "rss_before_mib": 174.1992,
+        "rss_peak_mib": 174.4297,
+        "rss_increase_mib": 0.2227
+      },
+      "measurements": [
+        {
+          "audit_s": 1.1313799999988987,
+          "sqlite_s": 0.570483299998159,
+          "read_xlsx_s": 0.044940799998585135,
+          "total_s": 1.746804099995643,
+          "audit_urls_s": 88.38763280250433,
+          "rss_before_mib": 174.046875,
+          "rss_peak_mib": 174.4375,
+          "rss_increase_mib": 0.390625,
+          "outcomes": {
+            "Оценено": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        },
+        {
+          "audit_s": 1.098228900002141,
+          "sqlite_s": 0.6165838000015356,
+          "read_xlsx_s": 0.04388389999803621,
+          "total_s": 1.7586966000017128,
+          "audit_urls_s": 91.0556988618721,
+          "rss_before_mib": 174.19921875,
+          "rss_peak_mib": 174.421875,
+          "rss_increase_mib": 0.22265625,
+          "outcomes": {
+            "Оценено": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        },
+        {
+          "audit_s": 1.1447411999979522,
+          "sqlite_s": 0.5509296000018367,
+          "read_xlsx_s": 0.045018199998594355,
+          "total_s": 1.7406889999983832,
+          "audit_urls_s": 87.35598928402236,
+          "rss_before_mib": 174.20703125,
+          "rss_peak_mib": 174.4296875,
+          "rss_increase_mib": 0.22265625,
+          "outcomes": {
+            "Оценено": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        }
+      ]
+    },
+    {
+      "arm": "model1",
+      "addresses": 500,
+      "median": {
+        "audit_s": 5.5296,
+        "sqlite_s": 2.6971,
+        "read_xlsx_s": 0.1759,
+        "total_s": 8.3046,
+        "audit_urls_s": 90.4223,
+        "rss_before_mib": 174.4258,
+        "rss_peak_mib": 174.8711,
+        "rss_increase_mib": 0.4453
+      },
+      "measurements": [
+        {
+          "audit_s": 5.420248499998706,
+          "sqlite_s": 2.697065399996063,
+          "read_xlsx_s": 0.17592880000302102,
+          "total_s": 8.29324269999779,
+          "audit_urls_s": 92.24669311750547,
+          "rss_before_mib": 174.20703125,
+          "rss_peak_mib": 174.4453125,
+          "rss_increase_mib": 0.23828125,
+          "outcomes": {
+            "Оценено": 350,
+            "Ошибка HTTP": 50,
+            "Ограничение robots.txt": 50,
+            "Требуется вход": 50
+          }
+        },
+        {
+          "audit_s": 5.52960670000175,
+          "sqlite_s": 2.616884900002333,
+          "read_xlsx_s": 0.15806290000182344,
+          "total_s": 8.304554500005906,
+          "audit_urls_s": 90.42234414245804,
+          "rss_before_mib": 174.42578125,
+          "rss_peak_mib": 174.87109375,
+          "rss_increase_mib": 0.4453125,
+          "outcomes": {
+            "Оценено": 350,
+            "Ошибка HTTP": 50,
+            "Ограничение robots.txt": 50,
+            "Требуется вход": 50
+          }
+        },
+        {
+          "audit_s": 5.709236599999713,
+          "sqlite_s": 2.75939279999875,
+          "read_xlsx_s": 0.20028490000549937,
+          "total_s": 8.668914300003962,
+          "audit_urls_s": 87.57738293768122,
+          "rss_before_mib": 174.8515625,
+          "rss_peak_mib": 176.203125,
+          "rss_increase_mib": 1.3515625,
+          "outcomes": {
+            "Оценено": 350,
+            "Ошибка HTTP": 50,
+            "Ограничение robots.txt": 50,
+            "Требуется вход": 50
+          }
+        }
+      ]
+    },
+    {
+      "arm": "model1",
+      "addresses": 1000,
+      "median": {
+        "audit_s": 11.053,
+        "sqlite_s": 5.3964,
+        "read_xlsx_s": 0.2995,
+        "total_s": 16.7248,
+        "audit_urls_s": 90.4728,
+        "rss_before_mib": 173.707,
+        "rss_peak_mib": 178.2656,
+        "rss_increase_mib": 4.4453
+      },
+      "measurements": [
+        {
+          "audit_s": 11.187739900000452,
+          "sqlite_s": 5.461587000005238,
+          "read_xlsx_s": 0.28852009999536676,
+          "total_s": 16.937847000001057,
+          "audit_urls_s": 89.38355815726102,
+          "rss_before_mib": 176.18359375,
+          "rss_peak_mib": 178.88671875,
+          "rss_increase_mib": 2.703125,
+          "outcomes": {
+            "Оценено": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        },
+        {
+          "audit_s": 11.053041099999973,
+          "sqlite_s": 5.3722288999997545,
+          "read_xlsx_s": 0.2995018000001437,
+          "total_s": 16.72477179999987,
+          "audit_urls_s": 90.47283828520301,
+          "rss_before_mib": 173.70703125,
+          "rss_peak_mib": 178.15234375,
+          "rss_increase_mib": 4.4453125,
+          "outcomes": {
+            "Оценено": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        },
+        {
+          "audit_s": 10.853682299995853,
+          "sqlite_s": 5.39642950000416,
+          "read_xlsx_s": 0.34052779999910854,
+          "total_s": 16.590639599999122,
+          "audit_urls_s": 92.13462973763126,
+          "rss_before_mib": 173.59765625,
+          "rss_peak_mib": 178.265625,
+          "rss_increase_mib": 4.66796875,
+          "outcomes": {
+            "Оценено": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        }
+      ]
+    },
+    {
+      "arm": "model2",
+      "addresses": 100,
+      "median": {
+        "audit_s": 1.3753,
+        "sqlite_s": 0.6269,
+        "read_xlsx_s": 0.0492,
+        "total_s": 2.034,
+        "audit_urls_s": 72.7131,
+        "rss_before_mib": 185.2734,
+        "rss_peak_mib": 188.5742,
+        "rss_increase_mib": 3.3008
+      },
+      "measurements": [
+        {
+          "audit_s": 1.3428247000047122,
+          "sqlite_s": 0.6459381999957259,
+          "read_xlsx_s": 0.04524340000352822,
+          "total_s": 2.0340063000039663,
+          "audit_urls_s": 74.46988426683623,
+          "rss_before_mib": 183.9609375,
+          "rss_peak_mib": 188.4765625,
+          "rss_increase_mib": 4.515625,
+          "outcomes": {
+            "Оценено": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        },
+        {
+          "audit_s": 1.3799769999968703,
+          "sqlite_s": 0.551253200006613,
+          "read_xlsx_s": 0.052092999998421874,
+          "total_s": 1.9833232000019052,
+          "audit_urls_s": 72.46497586570413,
+          "rss_before_mib": 185.2734375,
+          "rss_peak_mib": 188.57421875,
+          "rss_increase_mib": 3.30078125,
+          "outcomes": {
+            "Оценено": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        },
+        {
+          "audit_s": 1.3752673999988474,
+          "sqlite_s": 0.6269367999993847,
+          "read_xlsx_s": 0.04918090000137454,
+          "total_s": 2.0513850999996066,
+          "audit_urls_s": 72.71313200624388,
+          "rss_before_mib": 185.421875,
+          "rss_peak_mib": 188.65234375,
+          "rss_increase_mib": 3.23046875,
+          "outcomes": {
+            "Оценено": 70,
+            "Ошибка HTTP": 10,
+            "Ограничение robots.txt": 10,
+            "Требуется вход": 10
+          }
+        }
+      ]
+    },
+    {
+      "arm": "model2",
+      "addresses": 500,
+      "median": {
+        "audit_s": 6.3803,
+        "sqlite_s": 2.6955,
+        "read_xlsx_s": 0.1624,
+        "total_s": 9.2456,
+        "audit_urls_s": 78.3658,
+        "rss_before_mib": 186.9141,
+        "rss_peak_mib": 190.1875,
+        "rss_increase_mib": 3.5625
+      },
+      "measurements": [
+        {
+          "audit_s": 6.204777599996305,
+          "sqlite_s": 2.6647949000034714,
+          "read_xlsx_s": 0.15460399999574292,
+          "total_s": 9.02417649999552,
+          "audit_urls_s": 80.58306553973792,
+          "rss_before_mib": 185.42578125,
+          "rss_peak_mib": 188.98828125,
+          "rss_increase_mib": 3.5625,
+          "outcomes": {
+            "Оценено": 350,
+            "Ограничение robots.txt": 50,
+            "Ошибка HTTP": 50,
+            "Требуется вход": 50
+          }
+        },
+        {
+          "audit_s": 6.3803312000018195,
+          "sqlite_s": 2.7029443999999785,
+          "read_xlsx_s": 0.16236919999937527,
+          "total_s": 9.245644800001173,
+          "audit_urls_s": 78.36583781103047,
+          "rss_before_mib": 186.9140625,
+          "rss_peak_mib": 190.1875,
+          "rss_increase_mib": 3.2734375,
+          "outcomes": {
+            "Оценено": 350,
+            "Ошибка HTTP": 50,
+            "Ограничение robots.txt": 50,
+            "Требуется вход": 50
+          }
+        },
+        {
+          "audit_s": 6.785131600001478,
+          "sqlite_s": 2.6954566999993403,
+          "read_xlsx_s": 0.22604860000137705,
+          "total_s": 9.706636900002195,
+          "audit_urls_s": 73.69053829403856,
+          "rss_before_mib": 186.92578125,
+          "rss_peak_mib": 191.703125,
+          "rss_increase_mib": 4.77734375,
+          "outcomes": {
+            "Оценено": 350,
+            "Ошибка HTTP": 50,
+            "Ограничение robots.txt": 50,
+            "Требуется вход": 50
+          }
+        }
+      ]
+    },
+    {
+      "arm": "model2",
+      "addresses": 1000,
+      "median": {
+        "audit_s": 13.134,
+        "sqlite_s": 5.4012,
+        "read_xlsx_s": 0.3386,
+        "total_s": 18.8307,
+        "audit_urls_s": 76.1384,
+        "rss_before_mib": 190.3555,
+        "rss_peak_mib": 193.6914,
+        "rss_increase_mib": 3.8359
+      },
+      "measurements": [
+        {
+          "audit_s": 12.863240400001814,
+          "sqlite_s": 5.401189499993052,
+          "read_xlsx_s": 0.35068190000311006,
+          "total_s": 18.615111799997976,
+          "audit_urls_s": 77.74090889258814,
+          "rss_before_mib": 187.0625,
+          "rss_peak_mib": 191.2734375,
+          "rss_increase_mib": 4.2109375,
+          "outcomes": {
+            "Оценено": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        },
+        {
+          "audit_s": 13.279979300001287,
+          "sqlite_s": 5.48601530000451,
+          "read_xlsx_s": 0.334020899994357,
+          "total_s": 19.100015500000154,
+          "audit_urls_s": 75.30132219407173,
+          "rss_before_mib": 190.35546875,
+          "rss_peak_mib": 194.19140625,
+          "rss_increase_mib": 3.8359375,
+          "outcomes": {
+            "Оценено": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        },
+        {
+          "audit_s": 13.133985499996925,
+          "sqlite_s": 5.358107200001541,
+          "read_xlsx_s": 0.33863410000049043,
+          "total_s": 18.830726799998956,
+          "audit_urls_s": 76.13835115016947,
+          "rss_before_mib": 190.7734375,
+          "rss_peak_mib": 193.69140625,
+          "rss_increase_mib": 2.91796875,
+          "outcomes": {
+            "Оценено": 700,
+            "Ошибка HTTP": 100,
+            "Ограничение robots.txt": 100,
+            "Требуется вход": 100
+          }
+        }
+      ]
+    }
+  ]
+}

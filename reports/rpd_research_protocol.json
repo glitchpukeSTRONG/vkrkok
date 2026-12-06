@@ -1,0 +1,1169 @@
+{
+  "coverage": {
+    "n": 672,
+    "http_2xx": 468,
+    "app_text_extracted": 356,
+    "text_eligible": 326,
+    "stock_model_probabilities": {
+      "model1": 17,
+      "model2": 17
+    },
+    "stock_model_decisive": {
+      "model1": 16,
+      "model2": 14
+    }
+  },
+  "technical_outcomes": {
+    "Таймаут": 39,
+    "Текст извлечён": 356,
+    "Ограничение robots.txt": 97,
+    "Ошибка перехода": 1,
+    "Недостаточно текста": 8,
+    "Отказ в доступе": 24,
+    "Слишком большой ответ": 12,
+    "Недоступно": 7,
+    "Неподдерживаемый формат": 32,
+    "Ошибка HTTP": 31,
+    "Возможна динамическая страница": 59,
+    "Проверка браузера": 6
+  },
+  "distinct_submitted_hosts": 210,
+  "origin_counts": {
+    "direct": 613,
+    "course_index": 59
+  },
+  "exclusions_after_capture": {
+    "insufficient_text": 30,
+    "duplicate_final": 8,
+    "exact/expanded_cohort": 5
+  },
+  "sources": {
+    "MIT": {
+      "n": 247,
+      "analyzable": 126,
+      "http_2xx": 185
+    },
+    "ННГУ": {
+      "n": 21,
+      "analyzable": 9,
+      "http_2xx": 14
+    },
+    "Stanford": {
+      "n": 143,
+      "analyzable": 79,
+      "http_2xx": 120
+    },
+    "UNC Greensboro": {
+      "n": 9,
+      "analyzable": 0,
+      "http_2xx": 2
+    },
+    "Toronto": {
+      "n": 13,
+      "analyzable": 6,
+      "http_2xx": 8
+    },
+    "Stony Brook": {
+      "n": 16,
+      "analyzable": 5,
+      "http_2xx": 7
+    },
+    "Texas A&M Commerce": {
+      "n": 22,
+      "analyzable": 3,
+      "http_2xx": 5
+    },
+    "Harvard": {
+      "n": 144,
+      "analyzable": 88,
+      "http_2xx": 103
+    },
+    "МУИВ": {
+      "n": 16,
+      "analyzable": 2,
+      "http_2xx": 8
+    },
+    "ТУСУР": {
+      "n": 5,
+      "analyzable": 5,
+      "http_2xx": 5
+    },
+    "МГУ": {
+      "n": 34,
+      "analyzable": 2,
+      "http_2xx": 9
+    },
+    "ИТМО": {
+      "n": 2,
+      "analyzable": 1,
+      "http_2xx": 2
+    }
+  },
+  "queue_changes_with_ml": {
+    "model1": 0,
+    "model2": 0
+  },
+  "queue_without_verified_context_labels": {
+    "http_only": 204,
+    "access_only": 316,
+    "type_only": 671,
+    "identity_only": 488,
+    "theme_only": 441,
+    "without_type": 426,
+    "without_identity": 440,
+    "without_theme": 488,
+    "full": 426
+  },
+  "control_commit": "04933271cb5d19fdc09ebc0e4bcec092090274f5",
+  "extraction": {
+    "retained_reference_mentions": 3473,
+    "document_and_index_attempts": 78
+  },
+  "research_labels": {
+    "total": 313,
+    "judged": 306,
+    "method": "Слепая предварительная разметка по снимкам текста. Нет второго эксперта."
+  },
+  "documents": [
+    {
+      "university": "МУИВ",
+      "course": "Каталог образовательных программ",
+      "kind": "muiv_catalog",
+      "url": "https://www.muiv.ru/sveden/education/oop/",
+      "status": "captured",
+      "sha256": "d0db68a344d1ad23628a7baec8bdbdf58a763073717bd3cf01ebba3d3478e8ef"
+    },
+    {
+      "university": "ННГУ",
+      "course": "Мировые информационные ресурсы и ЭБС",
+      "kind": "unn_catalog",
+      "url": "https://www.unn.ru/sveden/education/edu-op.php?napr=09.04.03",
+      "status": "captured",
+      "sha256": "4a3e4077d218a1e9bafa13a743f62691c6af400a2cd91dfb6a4a373e6fc4486b"
+    },
+    {
+      "university": "ТУСУР",
+      "course": "Информационные системы",
+      "kind": "pdf",
+      "url": "https://edu.tusur.ru/work_programs/55218/download",
+      "status": "captured",
+      "sha256": "6bef8de5730a214a54b4d1c7c8c41550939f50eb007bd68d0a3b3bb5538e22f2"
+    },
+    {
+      "university": "Toronto",
+      "course": "Programming on the Web",
+      "kind": "pdf",
+      "url": "https://www.cs.toronto.edu/dcs/ugdocs/course-outlines/2026/Winter/CSC309H1S-Winter2026.pdf",
+      "status": "captured",
+      "sha256": "bcb60ec066f6a593dc4b48ea0d69937d8388dd2d18d52a29fdb46cdfae46f46d"
+    },
+    {
+      "university": "UNC Greensboro",
+      "course": "ISM 672 Web Development",
+      "kind": "pdf",
+      "url": "https://bryan.uncg.edu/wp-content/uploads/2025/08/ISM-672-Syllabus-Fall-2025-All-Sections.pdf",
+      "status": "captured",
+      "sha256": "ce3bb887757f263eb1fe2e8e0c88c01a9f7b0b9ad9949049373dc59ee34696bb"
+    },
+    {
+      "university": "Stony Brook",
+      "course": "Scripting Languages",
+      "kind": "pdf",
+      "url": "https://www3.cs.stonybrook.edu/~amione/CSE337_Course/CSE337_Syllabus_Spring2026_upd.pdf",
+      "status": "captured",
+      "sha256": "5a632264b3033a83681fc4cb7e89cbd68830370dbf47ee65ec18fb1ecee5d9d1"
+    },
+    {
+      "university": "Texas A&M Commerce",
+      "course": "Web Programming and Interfaces",
+      "kind": "pdf",
+      "url": "https://inside.tamuc.edu/academics/cvSyllabi/syllabi/202520/22134.pdf",
+      "status": "captured",
+      "sha256": "2b8753a46319dd3947255e4e4ae64c2d3859a095dcdba3acf10f266530d83426"
+    },
+    {
+      "university": "Harvard",
+      "course": "CS50 Fall 2026",
+      "kind": "course",
+      "url": "https://cs50.harvard.edu/college/2026/fall/syllabus/",
+      "status": "captured",
+      "sha256": "6a0355f68e075fc11b3b7567301dbe82fbd4440b76a676f216c32eb05defae99"
+    },
+    {
+      "university": "Harvard",
+      "course": "CS50 Web Programming",
+      "kind": "course",
+      "url": "https://cs50.harvard.edu/web/2020/",
+      "status": "captured",
+      "sha256": "ccd7799aa7566c15a8845d659ffa18cae72380c67e35a281d6fbad5d30f68028"
+    },
+    {
+      "university": "Berkeley",
+      "course": "CS188 Artificial Intelligence",
+      "kind": "course",
+      "url": "https://inst.cs.berkeley.edu/~cs188/fa26/",
+      "status": "unavailable",
+      "sha256": null
+    },
+    {
+      "university": "Berkeley",
+      "course": "CS61A Computer Programs",
+      "kind": "course",
+      "url": "https://www-inst.eecs.berkeley.edu/~cs61a/su26/articles/about-61a/",
+      "status": "unavailable",
+      "sha256": null
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "course",
+      "url": "https://web.stanford.edu/class/cs106b/",
+      "status": "captured",
+      "sha256": "1dbd910a06256b1f4e1ded355764e90b81fdf08d92efa01c605a09a4f6ea23be"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS111 Operating Systems",
+      "kind": "course",
+      "url": "https://web.stanford.edu/class/cs111/syllabus.html",
+      "status": "captured",
+      "sha256": "4ca61ed00178e4ff00ca86dd20bdf831d725e5a3162e0c214794ac7ac99bbd21"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106A SSEA",
+      "kind": "course",
+      "url": "https://web.stanford.edu/~cbl/ssea/syllabus",
+      "status": "captured",
+      "sha256": "bb6af8e4c62a2d02279625a6b7e8a35b4d4f3683a663aa2f040e06871e8019d8"
+    },
+    {
+      "university": "MIT",
+      "course": "Introduction to Algorithms",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/readings/",
+      "status": "captured",
+      "sha256": "87349175e47206a208ad65b2c74ecf6a2166de4e42102441cbd21135d46d98fd"
+    },
+    {
+      "university": "MIT",
+      "course": "Design and Analysis of Algorithms",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/readings/",
+      "status": "captured",
+      "sha256": "35d9adb7da8f6cfcedfbccdb7626bb3d01d358be92fc4f6128adff1afbb9ac46"
+    },
+    {
+      "university": "MIT",
+      "course": "Software Studio",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/readings/",
+      "status": "captured",
+      "sha256": "4fff77e165f4827b1fd9a6089358d84ac999cfe1000a0ae57a2feef13e5d86c6"
+    },
+    {
+      "university": "MIT",
+      "course": "Information Technology Essentials",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/15-561-information-technology-essentials-spring-2005/pages/readings/",
+      "status": "captured",
+      "sha256": "09c68fa4bba063e5b52c4695f7dec7d520067a1da995717285c3b97dce3be94c"
+    },
+    {
+      "university": "MIT",
+      "course": "S-Lab Sustainable Business",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/15-992-s-lab-laboratory-for-sustainable-business-spring-2008/pages/related-resources/",
+      "status": "captured",
+      "sha256": "acdaeca22cfcb49156d949520686a25cd2a654cddbd0edcfc8bde45c4cccb7e4"
+    },
+    {
+      "university": "MIT",
+      "course": "Congress and the American Political System II",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/17-261-congress-and-the-american-political-system-ii-fall-2005/pages/related-resources/",
+      "status": "captured",
+      "sha256": "3c2c93cfb31a9df45748f7d958534594e79e8181f6cae6bb9efee4f4c01f1edf"
+    },
+    {
+      "university": "MIT",
+      "course": "Genomics Computing Economics and Society",
+      "kind": "course",
+      "url": "https://ocw.mit.edu/courses/hst-510-genomics-computing-economics-and-society-fall-2005/pages/related-resources/",
+      "status": "captured",
+      "sha256": "dc798db78990efabab053e8cbadc98d4f868016758ee109a1b38d17816a1ee81"
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.О.07.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047104/000047104_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.О.03.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047093/000047093_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.06.01.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000049016/000049016_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.05.02.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000049026/000049026_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.03.01.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000049717/000049717_100000000.pdf?1796542809",
+      "status": "browser_document",
+      "sha256": "1fd1c307a36f07da8c549310f16853e5cb404f20e7ea7c41eaaa32172c909d02"
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.06.02.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000049006/000049006_100000000.pdf?1796542809",
+      "status": "browser_document",
+      "sha256": "bf2a61b988306cf318383526311cd18f46de5b25f23ca27b555786eda4120475"
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.05.03.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047309/000047309_100000000.pdf?1796542809",
+      "status": "browser_document",
+      "sha256": "f311215f63da1872d1183e3cd8a450b60d87154b1988f15f31863340f02b0b75"
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.03.02.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047282/000047282_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.О.06.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047103/000047103_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.05.04.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047319/000047319_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.О.05.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047101/000047101_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.В.1.05.01.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047306/000047306_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МУИВ",
+      "course": "РПД.09.03.03.ПИ.КИС.Б1.О.04.2026",
+      "kind": "pdf",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047095/000047095_100000000.pdf?1796542809",
+      "status": "document_not_obtained",
+      "sha256": null
+    },
+    {
+      "university": "МГУ",
+      "course": "Введение в компьютерные технологии и программирование",
+      "kind": "course_local",
+      "url": "https://mmi.phys.msu.ru/ru/study/programming",
+      "status": "captured",
+      "sha256": "b042ec86506d04b3dea634a90238d99f858f10ba98e70082edd0dadb0a4a7e5a"
+    },
+    {
+      "university": "МГУ",
+      "course": "Алгоритмы и алгоритмические языки",
+      "kind": "pdf",
+      "url": "https://cs.msu.ru/sites/cmc/files/docs/_15_algoritmy_i_algoritmicheskie_yazyki.pdf",
+      "status": "captured",
+      "sha256": "73e804735769ee3ab86fac5c171807247df978a3cc4d162dcad6ddccb9b64ca4"
+    },
+    {
+      "university": "ВШЭ",
+      "course": "Алгоритмы и структуры данных",
+      "kind": "course_local",
+      "url": "https://cs.hse.ru/dse/courses/1163531356.html",
+      "status": "captured",
+      "sha256": "d866003dd9790b621acbf6595ccfa33cf64cf20e6b70150590ebe384f7a15cf7"
+    },
+    {
+      "university": "ИТМО",
+      "course": "Программирование",
+      "kind": "course_local",
+      "url": "https://physics.itmo.ru/ru/node/10090",
+      "status": "unavailable",
+      "sha256": null
+    },
+    {
+      "university": "ИТМО",
+      "course": "Программирование на Python. Базовая часть",
+      "kind": "course_local",
+      "url": "https://aipinfo.itmo.ru/ru/courses/py-base",
+      "status": "captured",
+      "sha256": "ece05715550cccd1379d12fb9b678ec1c2ada8db68881f1857ed579b36de084f"
+    },
+    {
+      "university": "МФТИ",
+      "course": "Общая физика",
+      "kind": "course_local",
+      "url": "https://courses.mipt.ru/course/view/64",
+      "status": "unavailable",
+      "sha256": null
+    },
+    {
+      "university": "ННГУ",
+      "course": "Б1.В.ДВ.06.02_РПД_Мировые информационные ресурсы.pdf",
+      "kind": "pdf",
+      "url": "http://opop2.unn.ru/files/file.php?hash=aadb905ee608d463",
+      "status": "captured",
+      "sha256": "b5e2b2d0fd54fd1df9b26f211740224758e8db6ab2c2325d27f2fef0d70bbc3e"
+    },
+    {
+      "university": "ННГУ",
+      "course": "ФТД.02_РПД_Электронно-библиотечные системы.pdf",
+      "kind": "pdf",
+      "url": "http://opop2.unn.ru/files/file.php?hash=c90c91bf3d30f011",
+      "status": "captured",
+      "sha256": "639c7db708bac20aee63643faad4897e3d980578ad1607e41bfda15c8a26a514"
+    },
+    {
+      "university": "ННГУ",
+      "course": "Б1.В.ДВ.06.02_РПД_Мировые информационные ресурсы.pdf",
+      "kind": "pdf",
+      "url": "http://opop2.unn.ru/files/file.php?hash=0cacae8322e13780",
+      "status": "captured",
+      "sha256": "25f49ff373d741fbf13d8429c0504e05bea7e5c4797cf25b9edffa9c95c55d91"
+    },
+    {
+      "university": "ННГУ",
+      "course": "ФТД.02_РПД_Электронно-библиотечные системы.pdf",
+      "kind": "pdf",
+      "url": "http://opop2.unn.ru/files/file.php?hash=9966b5f1c89ff1be",
+      "status": "captured",
+      "sha256": "7b35937840b5ccf3cb61df89ee425ef00782dfa1f6ee041c034b69fb18a757db"
+    },
+    {
+      "university": "ННГУ",
+      "course": "Б1.В.ДВ.06.02_РПД_Мировые информационные ресурсы.pdf",
+      "kind": "pdf",
+      "url": "http://opop2.unn.ru/files/file.php?hash=09d0e376502216f3",
+      "status": "captured",
+      "sha256": "8d5324bbabbbf9e5fb42158323a0b364761739d20f4350a691c996b9c7bfb5bf"
+    },
+    {
+      "university": "ННГУ",
+      "course": "ФТД.02_РПД_Электронно-библиотечные системы.pdf",
+      "kind": "pdf",
+      "url": "http://opop2.unn.ru/files/file.php?hash=e53f205a87a16e73",
+      "status": "captured",
+      "sha256": "43058adc5ccf7c15ed9b7ffb9124e37968f0db7ab6d5bd9c936dc020ec0dd744"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/course/about_assignments/",
+      "status": "captured",
+      "sha256": "53c84c6f17b1bf371e567b6f12364fef18fe4ae0d518d2e47e9ad3c42cfb7104"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/0-namehash/",
+      "status": "captured",
+      "sha256": "2be2de032be3e2b03d6f93b2f9431f18f4f98c6296940c3ac7d30d7f912daada"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/1-cpp/",
+      "status": "captured",
+      "sha256": "2a251ab68758fdb2105a8edf19b3c7744fc1e0ee3421e01a6af820cc8667efec"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/2-adt/",
+      "status": "captured",
+      "sha256": "ea0a8f50bf23b6f87cc83435b769dfb13f467023cf44e0c6768efb6527636c71"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/3-recursion/",
+      "status": "captured",
+      "sha256": "2fb19c78d8e96c0cda241da2a16346518e1823ccbd4751d1c7da2684cf285391"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/4-backtracking/",
+      "status": "captured",
+      "sha256": "ed351de69c5df3b48b2a68b6685776c3ba9375cb6c37eb75b2a1bd0990abf51e"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106B Programming Abstractions",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/5-tonematrix/",
+      "status": "captured",
+      "sha256": "aa8cfa23b26bfba00f4f1d7de3ab764d666ba4e78309b37e6566e936c85a8f35"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS111 Operating Systems",
+      "kind": "index",
+      "url": "https://web.stanford.edu/class/cs111/assignment-grading.html",
+      "status": "captured",
+      "sha256": "c10a98209a8205dcd39a58a88030ce6a4278a56001a1e72bba3bfca712212c75"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106A SSEA",
+      "kind": "index",
+      "url": "https://web.stanford.edu/~cbl/ssea/about_assignments",
+      "status": "captured",
+      "sha256": "561994288124780f5cae117d049403156af9f34f3eeff7858cb218a785e91acc"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106A SSEA",
+      "kind": "index",
+      "url": "https://web.stanford.edu/~cbl/ssea/assignments/1-help-videos/",
+      "status": "captured",
+      "sha256": "fba28a45d6ed18a0524860287270d54f8a719931fb305d19eae7bf8bef2dfc63"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106A SSEA",
+      "kind": "index",
+      "url": "https://web.stanford.edu/~cbl/ssea/assignments/2-images/",
+      "status": "captured",
+      "sha256": "180dcfa0f76cb952cf9cd37f597eea8b709ae3482d172addd6905c8cd02159e7"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106A SSEA",
+      "kind": "index",
+      "url": "https://web.stanford.edu/~cbl/ssea/schedule.html",
+      "status": "captured",
+      "sha256": "701c57f7fe9c522d7a743d0a42768539a0bcb24348cd041744ad7aac8a4b4efd"
+    },
+    {
+      "university": "Stanford",
+      "course": "CS106A SSEA",
+      "kind": "index",
+      "url": "https://web.stanford.edu/~cbl/ssea/schedule",
+      "status": "captured",
+      "sha256": "701c57f7fe9c522d7a743d0a42768539a0bcb24348cd041744ad7aac8a4b4efd"
+    },
+    {
+      "university": "MIT",
+      "course": "Introduction to Algorithms",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/readings/python-cost-model/",
+      "status": "captured",
+      "sha256": "b58b1dbb50b1b91a99598c2254eb24571285f30af2c94affc306bc7c3258875f"
+    },
+    {
+      "university": "MIT",
+      "course": "Introduction to Algorithms",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/readings/binary-search-trees/",
+      "status": "captured",
+      "sha256": "430fc74cb12b84648c9c6bbe5669443a657926325983e5159c5f7755a82f1907"
+    },
+    {
+      "university": "MIT",
+      "course": "Introduction to Algorithms",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/",
+      "status": "captured",
+      "sha256": "604403cca9688262cfc3c8fd67654540a95ed6de7b8618db19fff953c9cb35b3"
+    },
+    {
+      "university": "MIT",
+      "course": "Introduction to Algorithms",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/assignments/",
+      "status": "captured",
+      "sha256": "0d3e541ddd54b3b7377cf1db3728312eb198a49a3382f0f6c272a074a13334f5"
+    },
+    {
+      "university": "MIT",
+      "course": "Design and Analysis of Algorithms",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+      "status": "captured",
+      "sha256": "946c2f2e656dccbfb08d7867b124882cff7df05f45897e1d1e4803cd746bf8e9"
+    },
+    {
+      "university": "MIT",
+      "course": "Design and Analysis of Algorithms",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/assignments/",
+      "status": "captured",
+      "sha256": "f933395d2d2b992baffe92a198b0e8e3b7a6b9dabeaefb52ddfd31bbfa867d21"
+    },
+    {
+      "university": "MIT",
+      "course": "Software Studio",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/lecture-notes/",
+      "status": "captured",
+      "sha256": "6090f73d0dd82a23c2f4fc27f96ce15d16ec8df574499f7c26fe4ec03d7179bb"
+    },
+    {
+      "university": "MIT",
+      "course": "Information Technology Essentials",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/15-561-information-technology-essentials-spring-2005/pages/lecture-notes/",
+      "status": "captured",
+      "sha256": "802fe6eb1d8a147ae86fbc7c90f0ca8d19bf97e744ce3c192037411e838af66b"
+    },
+    {
+      "university": "MIT",
+      "course": "Information Technology Essentials",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/15-561-information-technology-essentials-spring-2005/pages/assignments/",
+      "status": "captured",
+      "sha256": "1029c196063849d6c9186238fa5af7fadfc71422089cced6d9fcc0401cc1c60b"
+    },
+    {
+      "university": "MIT",
+      "course": "S-Lab Sustainable Business",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/15-992-s-lab-laboratory-for-sustainable-business-spring-2008/pages/readings/",
+      "status": "captured",
+      "sha256": "8b8112c11f0924d08bbb57c3cb52c792938ce4aa175df1f4e1e94deed23c9870"
+    },
+    {
+      "university": "MIT",
+      "course": "S-Lab Sustainable Business",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/15-992-s-lab-laboratory-for-sustainable-business-spring-2008/pages/lecture-notes/",
+      "status": "captured",
+      "sha256": "fc44652c2ba17e70b30b005aa970b1a2f74c405a9caffa89ef60c819c8047a2e"
+    },
+    {
+      "university": "MIT",
+      "course": "S-Lab Sustainable Business",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/15-992-s-lab-laboratory-for-sustainable-business-spring-2008/pages/assignments/",
+      "status": "captured",
+      "sha256": "350a8defbf01067666e7e53124639e7b57d0fc1af3d73079b46b10ddff76d526"
+    },
+    {
+      "university": "MIT",
+      "course": "Congress and the American Political System II",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/17-261-congress-and-the-american-political-system-ii-fall-2005/pages/readings/",
+      "status": "captured",
+      "sha256": "13bfed4d2c98c2060c592255028c76f7dbf55afc9a2f81621305273a38470dee"
+    },
+    {
+      "university": "MIT",
+      "course": "Congress and the American Political System II",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/17-261-congress-and-the-american-political-system-ii-fall-2005/pages/assignments/",
+      "status": "captured",
+      "sha256": "5faceaa0deed10ecde0e4fb778ce17043542420fbe334f7e5fea67ea1c5f12fb"
+    },
+    {
+      "university": "MIT",
+      "course": "Genomics Computing Economics and Society",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/hst-510-genomics-computing-economics-and-society-fall-2005/pages/readings/",
+      "status": "captured",
+      "sha256": "de6ef9b7c27565a2c4664fff27ac8ef3bea8e4948e70d87faacdb7a70b2b3124"
+    },
+    {
+      "university": "MIT",
+      "course": "Genomics Computing Economics and Society",
+      "kind": "index",
+      "url": "https://ocw.mit.edu/courses/hst-510-genomics-computing-economics-and-society-fall-2005/pages/lecture-notes/",
+      "status": "captured",
+      "sha256": "b1735777200efa744f64283d4bda4f00122f6e6d1288fc6b88c75cb88e5c8ee2"
+    },
+    {
+      "university": "МГУ",
+      "course": "Введение в компьютерные технологии и программирование",
+      "kind": "course_local",
+      "url": "https://mmi.phys.msu.ru/study/lections",
+      "status": "captured",
+      "sha256": "163da1fcb842c95fceb1deffd0dc32f8824143cfbea31b6cb6cdddbd47b64ce5"
+    },
+    {
+      "university": "МГУ",
+      "course": "Введение в компьютерные технологии и программирование",
+      "kind": "course_local",
+      "url": "https://mmi.phys.msu.ru/study/programming/c-book",
+      "status": "captured",
+      "sha256": "2742cf6cc80821856f025db8cb5d1b0cfda24ae887aeb711409103d0cdad2607"
+    },
+    {
+      "university": "МГУ",
+      "course": "Введение в компьютерные технологии и программирование",
+      "kind": "course_local",
+      "url": "https://mmi.phys.msu.ru/study/programming/cpp-book",
+      "status": "captured",
+      "sha256": "c3b53d467b143b25df444a48537c1303c64a9df851d209ddf0632d48bb6921a4"
+    }
+  ],
+  "fineweb": {
+    "dataset": "HuggingFaceFW/fineweb-edu-llama3-annotations",
+    "hub_sha": "72df4c92fb1b48beceb16016e8f695ec40a6c3a5",
+    "license": "odc-by",
+    "split": {
+      "dataset": "HuggingFaceFW/fineweb-edu-llama3-annotations",
+      "config": "default",
+      "split": "train"
+    },
+    "offsets": [
+      0,
+      31154,
+      62309,
+      93464,
+      124619,
+      155774,
+      186929,
+      218084,
+      249239,
+      280394,
+      311549,
+      342704,
+      373859,
+      405014,
+      436169,
+      467324
+    ],
+    "external_sha256": "e3450455e374a8568b985ecbaf2cdbf2597fe21893bb9edcbfecf8ea6345d5b9",
+    "n_available": 467424,
+    "exclusions": {
+      "insufficient_or_non_english": 4,
+      "overlapping_evaluation_host": 9
+    },
+    "after_cleaning": 1587,
+    "dataset_score_counts": {
+      "1": 892,
+      "2": 360,
+      "0": 205,
+      "3": 118,
+      "4": 25
+    }
+  },
+  "russian_training": [
+    {
+      "package": "39b4a320674c4d86a09c785ac0293e9e",
+      "split": "test",
+      "size": 1495,
+      "source_counts": {
+        "cultura-ru": 1495
+      },
+      "classes": {
+        "0": 1388,
+        "1": 107
+      },
+      "min_cyrillic": 0.5241301907968574,
+      "max_cyrillic": 0.8864468864468864,
+      "median_cyrillic": 0.8033811098860713,
+      "sha256": "1bfecbbc8973e93317135f2cd9d1e2d848f49a4ee3f3399466eaf7fca754a1d1"
+    },
+    {
+      "package": "39b4a320674c4d86a09c785ac0293e9e",
+      "split": "train",
+      "size": 10270,
+      "source_counts": {
+        "cultura-ru": 10270
+      },
+      "classes": {
+        "0": 9461,
+        "1": 809
+      },
+      "min_cyrillic": 0.3696369636963696,
+      "max_cyrillic": 0.8947368421052632,
+      "median_cyrillic": 0.803766933463406,
+      "sha256": "6469e53a23b6973e7100570a5c01c6d4701c1d7e1766482a1379286e1a650aba"
+    },
+    {
+      "package": "39b4a320674c4d86a09c785ac0293e9e",
+      "split": "validation",
+      "size": 1496,
+      "source_counts": {
+        "cultura-ru": 1496
+      },
+      "classes": {
+        "0": 1392,
+        "1": 104
+      },
+      "min_cyrillic": 0.4111111111111111,
+      "max_cyrillic": 0.8872180451127819,
+      "median_cyrillic": 0.8044155189277474,
+      "sha256": "702c50c9080b12c0e76eca464872a51f481868eb04d135745558be7c61d137e6"
+    },
+    {
+      "package": "ee02921c391246969b07bfe03423987c",
+      "split": "test",
+      "size": 1495,
+      "source_counts": {
+        "cultura-ru": 1495
+      },
+      "classes": {
+        "0": 1380,
+        "1": 115
+      },
+      "min_cyrillic": 0.5552083333333333,
+      "max_cyrillic": 0.9259259259259259,
+      "median_cyrillic": 0.805439330543933,
+      "sha256": "8df622cf3ca08dccb1ec5a2bc053ab8bb614f7106caa175a46db03c0fe977b3a"
+    },
+    {
+      "package": "ee02921c391246969b07bfe03423987c",
+      "split": "train",
+      "size": 10270,
+      "source_counts": {
+        "cultura-ru": 10270
+      },
+      "classes": {
+        "0": 9461,
+        "1": 809
+      },
+      "min_cyrillic": 0.3696369636963696,
+      "max_cyrillic": 0.8947368421052632,
+      "median_cyrillic": 0.803766933463406,
+      "sha256": "6469e53a23b6973e7100570a5c01c6d4701c1d7e1766482a1379286e1a650aba"
+    },
+    {
+      "package": "ee02921c391246969b07bfe03423987c",
+      "split": "validation",
+      "size": 1496,
+      "source_counts": {
+        "cultura-ru": 1496
+      },
+      "classes": {
+        "0": 1392,
+        "1": 104
+      },
+      "min_cyrillic": 0.4111111111111111,
+      "max_cyrillic": 0.8872180451127819,
+      "median_cyrillic": 0.8044155189277474,
+      "sha256": "702c50c9080b12c0e76eca464872a51f481868eb04d135745558be7c61d137e6"
+    }
+  ],
+  "components": {
+    "pilot_original_labels": {
+      "http_only": {
+        "tn": 13,
+        "fp": 0,
+        "fn": 26,
+        "tp": 47
+      },
+      "access_only": {
+        "tn": 13,
+        "fp": 0,
+        "fn": 3,
+        "tp": 70
+      },
+      "type_only": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 0,
+        "tp": 73
+      },
+      "identity_only": {
+        "tn": 3,
+        "fp": 10,
+        "fn": 2,
+        "tp": 71
+      },
+      "theme_only": {
+        "tn": 4,
+        "fp": 9,
+        "fn": 1,
+        "tp": 72
+      },
+      "without_type": {
+        "tn": 4,
+        "fp": 9,
+        "fn": 1,
+        "tp": 72
+      },
+      "without_identity": {
+        "tn": 6,
+        "fp": 7,
+        "fn": 0,
+        "tp": 73
+      },
+      "without_theme": {
+        "tn": 4,
+        "fp": 9,
+        "fn": 0,
+        "tp": 73
+      },
+      "full": {
+        "tn": 4,
+        "fp": 9,
+        "fn": 0,
+        "tp": 73
+      }
+    },
+    "pilot_reassessed_nine": {
+      "http_only": {
+        "tn": 12,
+        "fp": 0,
+        "fn": 27,
+        "tp": 47
+      },
+      "access_only": {
+        "tn": 12,
+        "fp": 0,
+        "fn": 4,
+        "tp": 70
+      },
+      "type_only": {
+        "tn": 9,
+        "fp": 3,
+        "fn": 1,
+        "tp": 73
+      },
+      "identity_only": {
+        "tn": 3,
+        "fp": 9,
+        "fn": 2,
+        "tp": 72
+      },
+      "theme_only": {
+        "tn": 4,
+        "fp": 8,
+        "fn": 1,
+        "tp": 73
+      },
+      "without_type": {
+        "tn": 4,
+        "fp": 8,
+        "fn": 1,
+        "tp": 73
+      },
+      "without_identity": {
+        "tn": 6,
+        "fp": 6,
+        "fn": 0,
+        "tp": 74
+      },
+      "without_theme": {
+        "tn": 4,
+        "fp": 8,
+        "fn": 0,
+        "tp": 74
+      },
+      "full": {
+        "tn": 4,
+        "fp": 8,
+        "fn": 0,
+        "tp": 74
+      }
+    },
+    "cases": [
+      {
+        "id": 126,
+        "url": "https://www.habr.com/",
+        "label": "Сайт сообщества IT специалистов",
+        "title": "Публикации / Моя лента / Хабр",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не заявлено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "Лента Хабра содержит статьи пользователей и публикации о программной архитектуре, конвейерах данных и технических инструментах. В подписи заявлена сфера IT, а не набор конкретных слов. Русскоязычные и англоязычные технические термины подтверждают тематику."
+      },
+      {
+        "id": 137,
+        "url": "https://www.ixbt.com/",
+        "label": "Специализированный российский информационно-аналитический сайт с самыми актуальными новостями из сферы IT",
+        "title": "iXBT.com — новости технологий, обзоры гаджетов, смартфонов, бытовой техники и автомобилей",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "Самоназвание iXBT.com в заголовке и видимые новости и обзоры компьютерных технологий подтверждают роль. Сравнение по буквальным фрагментам не учитывает тематические синонимы. Утверждение об актуальности всех новостей отдельно не проверялось."
+      },
+      {
+        "id": 136,
+        "url": "https://github.com/",
+        "label": "Крупнейший веб-сервис для хостинга IT-проектов и их совместной разработки",
+        "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "На GitHub описаны хостинг репозиториев и совместная работа над кодом. В подписи нет названия владельца. Слово «Крупнейший» не идентификатор. Российская фраза о совместной разработке передана англоязычными терминами."
+      },
+      {
+        "id": 125,
+        "url": "http://citforum.ru/",
+        "label": "CITForum.ru — on-line библиотека свободно доступных материалов по информационным технологиям на русском языке",
+        "title": "CITForum — Море(!) аналитической информации",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — подтверждено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "Домен и заголовок CITForum совпали. В теле есть архив и тематические разделы по квантовым вычислениям, искусственному интеллекту и базам данных. Этого достаточно для общего назначения библиотеки материалов по ИТ."
+      },
+      {
+        "id": 155,
+        "url": "https://www.virtualbox.org/",
+        "label": "Скачайте и установите Oracle VM VirtualBox с официального сайта",
+        "title": "Oracle VirtualBox",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "Заголовок Oracle VirtualBox, домен и видимая ссылка на загрузку подтверждают цель. «VM» — необязательная часть наименования, а инструкция пользователя не описывает тематику страницы."
+      },
+      {
+        "id": 115,
+        "url": "https://its.1c.ru/",
+        "label": "Профессиональная база ресурсов для 1С:Предприятие",
+        "title": "Информационная система 1С:ИТС",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не заявлено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "1С:ИТС обозначен на странице как информационная система с обновлениями 1С, инструкциями и технологическими материалами. 1С:Предприятие здесь объект назначения базы, а собственное имя сайта — 1С:ИТС. Проверяется функция входной страницы, доступ к платным материалам не подтверждён."
+      },
+      {
+        "id": 26,
+        "url": "http://www.consultant.ru/",
+        "label": "Справочная правовая система «Консультант Плюс»",
+        "title": "\"КонсультантПлюс\" - законодательство РФ: кодексы, законы, указы, постановления Правительства Российской Федерации, нормативные акты",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не заявлено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "В заголовке явно указан «КонсультантПлюс» и перечислены нормативные акты. Раздельное «Консультант Плюс» и слитное написание являются вариантами одного имени в этом контексте."
+      },
+      {
+        "id": 39,
+        "url": "http://fom.ru/",
+        "label": "Базы данных Фонда «Общественное мнение»",
+        "title": "Фонд Общественное Мнение  / ФОМ",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 1,
+        "decision": "justified_abstention",
+        "basis": "Открылась главная Фонда «Общественное мнение», а подпись обещает базы данных. Основная навигация показывает исследования и новости. Внизу отдельно указан адрес архива bd.fom.ru, отличный от адреса в РПД. Подтверждена организация, для точной цели требуется сверка."
+      },
+      {
+        "id": 23,
+        "url": "http://www.isras.ru/Databank.html",
+        "label": "Архивный банк данных Института социологии Российской академии наук",
+        "title": "Банк социологических данных",
+        "diagnosis": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+        "previous_reference": 0,
+        "new_reference": 0,
+        "decision": "missed_semantic_evidence",
+        "basis": "Открылась конкретная страница банка данных. Заголовок подтверждает тип, а вводный текст прямо связывает архив эмпирических исследований с Институтом социологии ФНИСЦ РАН. Запрет использования всего основного текста как источника названия пропустил институциональную атрибуцию."
+      }
+    ],
+    "heldout_old": {
+      "http_only": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "access_only": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "type_only": {
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "tp": 15
+      },
+      "identity_only": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "theme_only": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "without_type": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "without_identity": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "without_theme": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      },
+      "full": {
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15
+      }
+    },
+    "ml_queue_changes": {
+      "pilot": 0,
+      "previous_holdout": 0
+    },
+    "interpretation": "Удаление идентичности отключает требование подтверждения при редиректе. Остальные проверки и HTTP-снимки одинаковы."
+  }
+}
