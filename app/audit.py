@@ -151,6 +151,8 @@ def extract_evidence(reply):
             return Evidence("", normalize(reply.body.decode("utf-8", errors="replace")))
     soup = BeautifulSoup(reply.body, "html.parser", from_encoding=charset)
     title = soup.title.get_text(" ", strip=True)[:300] if soup.title else ""
+    meta = soup.select_one('meta[property="og:site_name"], meta[name="application-name"]')
+    site_name = str(meta.get("content", ""))[:300] if meta else ""
     # Признак оболочки клиентского приложения, текст скрипта не выполняется.
     dynamic = bool(
         soup.select_one(
@@ -160,6 +162,7 @@ def extract_evidence(reply):
     headings = "\n".join(
         h.get_text(" ", strip=True)[:300] for h in soup.select("h1, h2", limit=24)
     )
+    main_headings = "\n".join(h.get_text(" ", strip=True)[:300] for h in soup.select("h1", limit=4))
     links = normalize(" ".join(
         a.get_text(" ", strip=True)[:150] for a in soup.select("a[href]", limit=100)
     ))
@@ -183,7 +186,7 @@ def extract_evidence(reply):
     orphan_title = article.find("title")
     if orphan_title is not None and text == normalize(orphan_title.get_text(" ", strip=True)):
         text = ""
-    return Evidence(title, text, dynamic, headings, links, has_password)
+    return Evidence(title, text, dynamic, headings, links, has_password, site_name, main_headings)
 
 
 def extract(reply):

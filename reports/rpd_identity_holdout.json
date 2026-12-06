@@ -1,0 +1,501 @@
+{
+  "summary": {
+    "base": "248a417caa4951536bef190bc3609fba14c0aa22",
+    "active_package": "39b4a320674c4d86a09c785ac0293e9e",
+    "rpd_files": 4,
+    "extracted_mentions": 60,
+    "extracted_distinct_urls": 39,
+    "new_mentions": 30,
+    "new_distinct_urls": 26,
+    "literal_mentions": 11,
+    "heldout_mentions": 17,
+    "heldout_pairs": 16,
+    "heldout_metrics": {
+      "http_review": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "old_rules_review": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "rules_review": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "with_model1_review": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "with_model2_review": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      }
+    },
+    "heldout_model_coverage": {
+      "m1": 1,
+      "m2": 1
+    },
+    "development_pilot_metrics": {
+      "old_rules_review": {
+        "tp": 73,
+        "fp": 0,
+        "fn": 0,
+        "tn": 13
+      },
+      "rules_review": {
+        "tp": 73,
+        "fp": 9,
+        "fn": 0,
+        "tn": 4
+      }
+    },
+    "development_pilot_model_coverage": {
+      "m1": 14,
+      "m2": 14
+    },
+    "discovery_pairs": 2,
+    "english_controls": 2
+  },
+  "sources": [
+    {
+      "code": "РПД.09.03.03.ПИ.КИС.Б1.В.1.02.01.2026",
+      "discipline": "Программирование на платформе 1С:Предприятие",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047260/000047260_100000000.pdf?1796520448",
+      "sha256": "fbea0e193430a48da815b435dbf0d2112a2501f88d4112fbd659b6cd7c92c746"
+    },
+    {
+      "code": "РПД.09.03.03.ПИ.КИС.Б1.В.1.02.02.2026",
+      "discipline": "Конфигурирование на платформе 1С:Предприятие",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047266/000047266_100000000.pdf?1796520448",
+      "sha256": "71316388e62725b9eba705813c12de4ff92863918265b0983d33a69ada0c52cc"
+    },
+    {
+      "code": "РПД.09.03.03.ПИ.КИС.Б1.В.1.02.03.2026",
+      "discipline": "Высокоуровневые методы программирования",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000047278/000047278_100000000.pdf?1796520448",
+      "sha256": "d4abaf784832ad45308485fee4f0b04a30ea0f82ab444b0842d0581884c99869"
+    },
+    {
+      "code": "РПД.09.03.03.ПИ.КИС.Б1.В.1.04.01.2026",
+      "discipline": "Информационные системы управления бизнесом и взаимоотношениями с клиентами",
+      "url": "https://www.muiv.ru/upload/umm_files/UMM/000049041/000049041_100000000.pdf?1796520448",
+      "sha256": "07d49d9bd94e232d3094e5ffdd9c23d572e74a5e177942c38ae47bb2385dd794"
+    }
+  ],
+  "unavailable_document": {
+    "code_suffix": "Б1.В.1.04.03.2026",
+    "asset_id": "000047291",
+    "note": "PDF не получен при двух попытках; в расчёты не включён."
+  },
+  "frozen_sha256": {
+    "app/purpose.py": "ae3ac595b600eb15a13a15029c139fccfd7487526405db311a2920cb5a1c97de",
+    "app/audit.py": "49e7fe25d8d0d7327c3a03b89be3122a49f35b70e8b60b628e50e8e6f9dacc1c",
+    "manual_new_rpd_labels": "9b35b17e3f4caa1aae0c653c6d6342dc3203bf314e68bd81c87a6244b14ff4d3"
+  },
+  "heldout_access": {
+    "Ограничен": 15,
+    "Доступен": 1
+  },
+  "heldout_scored_examples": [
+    {
+      "label": "1C:Предприятие 8.3. Практическое пособие разработчика. Используем 1C:EDT",
+      "url": "https://its.1c.ru/db/pubdevguideedt",
+      "final_url": "https://its.1c.ru/db/pubdevguideedt",
+      "http": 200,
+      "title": "1C:Предприятие 8.3. Практическое пособие разработчика. Используем 1C:EDT",
+      "manual_review": false,
+      "manual_reason": "Заголовок и оглавление соответствуют указанной книге. Текст снимка — навигация и перечень разделов, оценка не относится к полным главам.",
+      "manual_education": "2",
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Соответствует подписи",
+      "reason": "Тип ресурса — не заявлено. Идентичность — подтверждено. Тематика — подтверждено.",
+      "cyrillic_share": 0.8224852071005917,
+      "models": {
+        "model1": {
+          "probability": 0.21502573788166046,
+          "status": "Пограничная оценка",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.33875632976741826,
+          "status": "Пограничная оценка",
+          "reason": ""
+        }
+      }
+    }
+  ],
+  "pilot_model_statuses": {
+    "model1": {
+      "Ниже порога модели": 12,
+      "Недостаточно данных": 72,
+      "Пограничная оценка": 2
+    },
+    "model2": {
+      "Ниже порога модели": 12,
+      "Недостаточно данных": 72,
+      "Пограничная оценка": 2
+    }
+  },
+  "pilot_new_manual_reviews": [
+    {
+      "label": "Сайт сообщества IT специалистов",
+      "url": "https://www.habr.com/",
+      "final_url": "https://habr.com/ru/feed/",
+      "http": 200,
+      "title": "Публикации / Моя лента / Хабр",
+      "manual_review": false,
+      "manual_reason": "После перехода с www открылась лента того же сообщества. Подпись соответствует.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не заявлено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.673773987206823,
+      "models": {
+        "model1": {
+          "probability": 0.03156594932079315,
+          "status": "Ниже порога модели",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.014358645284292081,
+          "status": "Ниже порога модели",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "label": "Специализированный российский информационно-аналитический сайт с самыми актуальными новостями из сферы IT",
+      "url": "https://www.ixbt.com/",
+      "final_url": "https://www.ixbt.com/",
+      "http": 200,
+      "title": "iXBT.com — новости технологий, обзоры гаджетов, смартфонов, бытовой техники и автомобилей",
+      "manual_review": false,
+      "manual_reason": "Тематика и тип страницы соответствуют.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.6458867396877185,
+      "models": {
+        "model1": {
+          "probability": 0.03552566096186638,
+          "status": "Ниже порога модели",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.014037449943554133,
+          "status": "Ниже порога модели",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "label": "Крупнейший веб-сервис для хостинга IT-проектов и их совместной разработки",
+      "url": "https://github.com/",
+      "final_url": "https://github.com/",
+      "http": 200,
+      "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+      "manual_review": false,
+      "manual_reason": "Открылась указанная платформа. РПД приводит её как общий сервис.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.0,
+      "models": {
+        "model1": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        },
+        "model2": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        }
+      }
+    },
+    {
+      "label": "CITForum.ru — on-line библиотека свободно доступных материалов по информационным технологиям на русском языке",
+      "url": "http://citforum.ru/",
+      "final_url": "https://citforum.ru/",
+      "http": 200,
+      "title": "CITForum — Море(!) аналитической информации",
+      "manual_review": false,
+      "manual_reason": "Библиотека и тематические разделы действительно доступны с главной.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — подтверждено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.7714396585176562,
+      "models": {
+        "model1": {
+          "probability": 0.027701595798134804,
+          "status": "Ниже порога модели",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.017807332734756473,
+          "status": "Ниже порога модели",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "label": "Скачайте и установите Oracle VM VirtualBox с официального сайта",
+      "url": "https://www.virtualbox.org/",
+      "final_url": "https://www.virtualbox.org/",
+      "http": 200,
+      "title": "Oracle VirtualBox",
+      "manual_review": false,
+      "manual_reason": "Подпись обещает официальный сайт. Путь к загрузке виден.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.0,
+      "models": {
+        "model1": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        },
+        "model2": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        }
+      }
+    },
+    {
+      "label": "Профессиональная база ресурсов для 1С:Предприятие",
+      "url": "https://its.1c.ru/",
+      "final_url": "https://its.1c.ru/",
+      "http": 200,
+      "title": "Информационная система 1С:ИТС",
+      "manual_review": false,
+      "manual_reason": "Открылась указанная информационная система.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не заявлено.",
+      "cyrillic_share": 0.7555925030229746,
+      "models": {
+        "model1": {
+          "probability": 0.023698659613728523,
+          "status": "Ниже порога модели",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.016861419871137047,
+          "status": "Ниже порога модели",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "label": "Справочная правовая система «Консультант Плюс»",
+      "url": "http://www.consultant.ru/",
+      "final_url": "https://www.consultant.ru/",
+      "http": 200,
+      "title": "\"КонсультантПлюс\" - законодательство РФ: кодексы, законы, указы, постановления Правительства Российской Федерации, нормативные акты",
+      "manual_review": false,
+      "manual_reason": "Указан сервис в целом. Открылась его официальная страница.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не заявлено.",
+      "cyrillic_share": 0.8253275109170306,
+      "models": {
+        "model1": {
+          "probability": 0.016957037150859833,
+          "status": "Ниже порога модели",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.01028872017802293,
+          "status": "Ниже порога модели",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "label": "Базы данных Фонда «Общественное мнение»",
+      "url": "http://fom.ru/",
+      "final_url": "https://fom.ru/",
+      "http": 200,
+      "title": "Фонд Общественное Мнение  / ФОМ",
+      "manual_review": false,
+      "manual_reason": "Провайдер и тематика соответствуют. Ссылка ведёт на главную ФОМ, откуда заявлен архив.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.7585438335809807,
+      "models": {
+        "model1": {
+          "probability": 0.050457846373319626,
+          "status": "Ниже порога модели",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.0573012161181156,
+          "status": "Ниже порога модели",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "label": "Архивный банк данных Института социологии Российской академии наук",
+      "url": "http://www.isras.ru/Databank.html",
+      "final_url": "https://www.isras.ru/Databank.html",
+      "http": 200,
+      "title": "Банк социологических данных",
+      "manual_review": false,
+      "manual_reason": "Открылась именно страница банка данных, указанная в РПД.",
+      "manual_education": null,
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Недостаточно данных",
+      "reason": "Тип ресурса — подтверждено. Идентичность — не подтверждено. Тематика — не подтверждено.",
+      "cyrillic_share": 0.7375,
+      "models": {
+        "model1": {
+          "probability": 0.15004366636276245,
+          "status": "Пограничная оценка",
+          "reason": ""
+        },
+        "model2": {
+          "probability": 0.178089753273012,
+          "status": "Пограничная оценка",
+          "reason": ""
+        }
+      }
+    }
+  ],
+  "rfc_discovery": {
+    "source": "https://www.muiv.ru/upload/umm_files/UMM/000047278/000047278_100000000.pdf?1796520448#page=53",
+    "reference": [
+      "https://www.rfc-editor.org/rfc/rfc821.html",
+      "https://www.rfc-editor.org/rfc/rfc1869.html"
+    ],
+    "cases": [
+      {
+        "label": "RFC 821",
+        "url": "http://www.faqs.org/rfcs/rfc821.html",
+        "final_url": "https://www.faqs.org/rfcs/rfc821.html",
+        "http": 200,
+        "title": "RFC 821 - Simple Mail Transfer Protocol (RFC821)",
+        "manual_review": false,
+        "manual_reason": "Фактический RFC 821, полный англоязычный текст с подробной структурой и примерами.",
+        "manual_education": "4",
+        "old_purpose": "Соответствует подписи",
+        "purpose": "Соответствует подписи",
+        "reason": "Тип ресурса — не заявлено. Идентичность — подтверждено. Тематика — не заявлено.",
+        "cyrillic_share": 0.0,
+        "models": {
+          "model1": {
+            "probability": null,
+            "status": "Недостаточно данных",
+            "reason": "Доля кириллицы ниже 30%."
+          },
+          "model2": {
+            "probability": null,
+            "status": "Недостаточно данных",
+            "reason": "Доля кириллицы ниже 30%."
+          }
+        }
+      },
+      {
+        "label": "RFC 1869",
+        "url": "http://www.faqs.org/rfcs/rfc821.html",
+        "final_url": "https://www.faqs.org/rfcs/rfc821.html",
+        "http": 200,
+        "title": "RFC 821 - Simple Mail Transfer Protocol (RFC821)",
+        "manual_review": true,
+        "manual_reason": "Подпись RFC 1869 ведёт на фактический RFC 821. Оценка относится к открывшемуся тексту.",
+        "manual_education": "4",
+        "old_purpose": "Соответствует подписи",
+        "purpose": "Недостаточно данных",
+        "reason": "Тип ресурса — не заявлено. Идентичность — не подтверждено. Тематика — не заявлено.",
+        "cyrillic_share": 0.0,
+        "models": {
+          "model1": {
+            "probability": null,
+            "status": "Недостаточно данных",
+            "reason": "Доля кириллицы ниже 30%."
+          },
+          "model2": {
+            "probability": null,
+            "status": "Недостаточно данных",
+            "reason": "Доля кириллицы ниже 30%."
+          }
+        }
+      }
+    ]
+  },
+  "english_controls": [
+    {
+      "label": "Library \"smtplib\" Python for SMTP",
+      "url": "https://docs.python.org/3/library/smtplib.html",
+      "final_url": "https://docs.python.org/3/library/smtplib.html",
+      "http": 200,
+      "title": "smtplib — SMTP protocol client — Python 3.15.2 documentation",
+      "manual_review": false,
+      "manual_reason": "Официальный англоязычный документ с техническим изложением.",
+      "manual_education": "4",
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Соответствует подписи",
+      "reason": "Тип ресурса — подтверждено. Идентичность — подтверждено. Тематика — не заявлено.",
+      "cyrillic_share": 0.0,
+      "models": {
+        "model1": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        },
+        "model2": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        }
+      }
+    },
+    {
+      "label": "RDF 1.1 Primer",
+      "url": "https://www.w3.org/TR/rdf11-primer/",
+      "final_url": "https://www.w3.org/TR/rdf11-primer/",
+      "http": 200,
+      "title": "RDF 1.1 Primer",
+      "manual_review": false,
+      "manual_reason": "Официальный англоязычный документ с техническим изложением.",
+      "manual_education": "4",
+      "old_purpose": "Соответствует подписи",
+      "purpose": "Соответствует подписи",
+      "reason": "Тип ресурса — не заявлено. Идентичность — подтверждено. Тематика — не заявлено.",
+      "cyrillic_share": 0.0,
+      "models": {
+        "model1": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        },
+        "model2": {
+          "probability": null,
+          "status": "Недостаточно данных",
+          "reason": "Доля кириллицы ниже 30%."
+        }
+      }
+    }
+  ]
+}
