@@ -22,6 +22,7 @@ MODEL_FILES = {
     ),
 }
 BUILD_TOOLS = ("PyInstaller", "pyinstaller-hooks-contrib", "altgraph", "pefile", "pywin32-ctypes", "setuptools")
+TRAINING_METADATA = ("scikit-learn", "scipy", "numpy", "threadpoolctl")
 
 
 def sha(path):
@@ -98,9 +99,13 @@ def main():
     command = [sys.executable, "-m", "PyInstaller", "--onedir", "--console", "--noconfirm",
                "--noupx", "--name", "EduAudit", "--paths", str(ROOT), "--distpath", str(work / "dist"),
                "--workpath", str(work / "work"), "--specpath", str(work),
-               "--exclude-module", "tkinter", "--exclude-module", "pytest"]
+               "--exclude-module", "tkinter", "--exclude-module", "pytest",
+               "--python-option", "X utf8"]
     for folder in ("models", "reports"):
         command.extend(("--add-data", f"{assets / folder};{folder}"))
+    # Воспроизводимость требует версий библиотек из метаданных пакетов.
+    for package in TRAINING_METADATA:
+        command.extend(("--copy-metadata", package))
     command.extend(("--hidden-import", "sklearn.svm._liblinear", str(ROOT / "main.py")))
     subprocess.run(command, cwd=ROOT, check=True)
     target = work / "dist/EduAudit"
